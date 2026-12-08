@@ -1191,22 +1191,22 @@
           </div>
           <h3 class="text-base font-bold text-slate-900">La "Regla de Oro": Capturar solo Docente y Rango Horario</h3>
           <p class="text-xs text-slate-600">
-            Para el semestre par <strong>2027A</strong> (379 materias de semestres pares <code class="font-mono">2, 4, 6, 8, 10</code> y 674 sesiones presenciales, tras filtrar 341 materias impares de 2026B), las jefaturas de carrera ya no necesitan armar horarios a mano.
+            Para el semestre <strong>2027A</strong> (corte 16/10/2026: <strong>379 cursos oficiales</strong> en semestres <code class="font-mono">2, 4, 6, 8, 9, 10</code> y <strong>625 sesiones presenciales</strong>, <code class="font-mono">497</code> teóricas + <code class="font-mono">128</code> cómputo), las jefaturas de carrera ya no necesitan armar horarios a mano.
           </p>
 
           <div class="bg-amber-50 border-l-4 border-uaemex-gold p-3.5 rounded-r-xl space-y-1 text-xs">
             <div class="font-extrabold text-amber-950">¡REGLA DE ORO DE LA AUTOMATIZACIÓN!</div>
-            <p class="text-amber-900">Deja las columnas <code class="font-mono font-bold">L, Ma, Mi, J, V, S</code> <strong>TOTALMENTE EN BLANCO</strong> en <code class="font-mono">1_Oferta_Cursos_2027A</code>. El motor constructivo de Fase 1 sintetiza el horario sin choques dentro del <code class="font-mono">RANGO_DOCENTE_LV</code> y la Fase 2 inyecta el aula óptima en ~18 segundos.</p>
+            <p class="text-amber-900">Deja las columnas <code class="font-mono font-bold">L, Ma, Mi, J, V, S</code> <strong>TOTALMENTE EN BLANCO</strong> en <code class="font-mono">1_Oferta_Cursos_2027A</code>. El motor constructivo de Fase 1 sintetiza el horario sin choques dentro del <code class="font-mono">RANGO_DOCENTE_LV</code> (incluyendo bloques de medias horas como <code class="font-mono">7-8:30</code>) y la Fase 2 inyecta el aula óptima en <strong>19.44 s</strong>.</p>
           </div>
 
           <div class="space-y-2 text-xs">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-uaemex-green">FASE 1: Motor Constructivo y Reparador de Horarios</div>
-              <p class="text-[11px] text-slate-600 mt-0.5">Resuelve los 8 empalmes docentes por rotación de 92 profesores, asigna horario a los 5 cursos nuevos del plan <code class="font-mono">LNIB-F26</code> y repara las 5 brechas MT &lt; 2h.</p>
+              <div class="font-bold text-uaemex-green">FASE 1: Motor Constructivo, Hall y Reparador de Horarios</div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Filtra los <strong>379 cursos de 2027A</strong> (<code class="font-mono">ACT:88 | ECO:82 | NIB:79 | REI:81 | REID:49</code>), construye/ajusta 369 horarios sin choques docente/grupo, valida el Teorema de Hall y garantiza 100% de brechas <code class="font-mono">MT &ge; 2h</code> (<strong>73 transiciones</strong>) y cierre sabatino &le; 14:00 h.</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="font-bold text-uaemex-green">FASE 2: Motor Genético Memético + Portal SHA-256</div>
-              <p class="text-[11px] text-slate-600 mt-0.5">Asigna las 34 aulas a las 674 sesiones de 2027A logrando <strong>93.6% de PTC en Edificios B/C</strong> y <strong>99.4% de estabilidad semanal</strong>, inyecta en Excel preservando <code class="font-mono">'Mapeo'</code> y <code class="font-mono">'PUERTAS'</code>, y publica el portal web protegido con SHA-256.</p>
+              <div class="font-bold text-uaemex-green">FASE 2: AG Memético Vectorizado (P=110, G=150) + H₄ + Portal SHA-256</div>
+              <p class="text-[11px] text-slate-600 mt-0.5">Asigna las 34 aulas a las <strong>625 sesiones de 2027A</strong> con <span class="font-bold">H₁=H₂=H₃=H₄=0</span> (<code class="font-mono">BERO721215 &rarr; A16</code>: 5/5), logrando <strong>95.7% PTC en B/C (157/164)</strong>, <strong>98.9% estabilidad semanal</strong> (7 cambios/625), edades <code class="font-mono">B:54.6a &gt; C:52.2a &gt; D:46.9a &gt; E:46.7a</code> y <strong>Fitness 0.017493</strong> en <strong>19.44 s</strong>.</p>
             </div>
           </div>
         </div>
@@ -1215,7 +1215,7 @@
         <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Simulador en Vivo: Plantilla_Entrada_Planta_2027A.xlsx</h3>
+              <h3 class="text-base font-bold text-slate-900">Simulador en Vivo: Plantilla_Simplificada_2027A.xlsx</h3>
               <p class="text-xs text-slate-500">Configura una nueva asignatura con columnas L-S vacías y presiona <strong>Guardar (Ctrl + G)</strong> para disparar el demonio <code class="font-mono">Vigilar_Cambios_Excel_2027A.bat</code>.</p>
             </div>
             <div class="flex gap-2">
@@ -1286,10 +1286,56 @@
 
           <!-- Consola del Daemon Watchdog y Hash SHA-256 -->
           <div id="daemonConsole2027" class="bg-slate-900 text-emerald-400 p-4 rounded-xl font-mono text-xs space-y-1.5">
-            <div class="text-slate-400">[Watchdog Daemon] Esperando cambios en Plantilla_Entrada_Planta_2027A.xlsx...</div>
+            <div class="text-slate-400">[Watchdog Daemon] Esperando cambios en Plantilla_Simplificada_2027A.xlsx / Planta Académica Conjunta 2027A 161026.xlsx...</div>
             <div>&gt; Columnas L, Ma, Mi, J, V, S detectadas EN BLANCO (Regla de Oro activa).</div>
             <div class="text-uaemex-gold">&gt; Haz clic en "Guardar (Ctrl+G) y Optimizar" para ejecutar Fase 1 y Fase 2.</div>
           </div>
+        </div>
+      </div>
+
+      <!-- VALIDACIÓN HISTÓRICA LONGITUDINAL 2023A–2027A -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">VALIDACIÓN HISTÓRICA LONGITUDINAL • 2023A–2027A (HOJA COMPLETA)</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Generalización Reproducible en 8 Periodos Históricos + 2027A (50/50 Corridas con H = 0)</h3>
+            <p class="text-xs text-slate-500">Mismo algoritmo <code class="font-mono">MemeticVectorizedRoomGA</code> (<code class="font-mono">P=100, G=150, pc=0.88, pm=0.40, E=6, k=3, pat=35</code>) ejecutado sobre 5 semillas (<code class="font-mono">42, 101, 202, 303, 404</code>) tras verificación de Hall.</p>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <div class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold">50/50 Corridas: H<sub>AG</sub> = 0</div>
+            <div class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold">-37.0% a -52.7% P<sub>blanda</sub> vs Greedy</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-[11px] text-left border-collapse">
+            <thead>
+              <tr class="bg-uaemex-dark text-white">
+                <th class="p-2 border border-slate-300">Periodo</th>
+                <th class="p-2 border border-slate-300 text-right">Cursos</th>
+                <th class="p-2 border border-slate-300 text-right">Sesiones (T/C)</th>
+                <th class="p-2 border border-slate-300 text-right">Hall Raw</th>
+                <th class="p-2 border border-slate-300 text-right">H Manual</th>
+                <th class="p-2 border border-slate-300 text-right">H<sub>AG</sub> Máx</th>
+                <th class="p-2 border border-slate-300 text-right">Fitness Final (Media ± DE)</th>
+                <th class="p-2 border border-slate-300 text-right">P<sub>blanda</sub> AG (Red. vs Greedy)</th>
+                <th class="p-2 border border-slate-300 text-right">PTC B/C</th>
+                <th class="p-2 border border-slate-300 text-right">Estab. S<sub>7</sub></th>
+                <th class="p-2 border border-slate-300 text-right">Tiempo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono">
+              <tr><td class="p-2 font-bold">2023A</td><td class="p-2 text-right">361</td><td class="p-2 text-right">724 (598/126)</td><td class="p-2 text-right">2</td><td class="p-2 text-right text-rose-700 font-bold">33</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01239 ± 0.00041</td><td class="p-2 text-right">79,807.1 (-48.9%)</td><td class="p-2 text-right">88.6%</td><td class="p-2 text-right">98.87%</td><td class="p-2 text-right">18.19 s</td></tr>
+              <tr class="bg-slate-50/70"><td class="p-2 font-bold">2023B</td><td class="p-2 text-right">401</td><td class="p-2 text-right">770 (657/113)</td><td class="p-2 text-right">6</td><td class="p-2 text-right text-rose-700 font-bold">81</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.00928 ± 0.00018</td><td class="p-2 text-right">106,774.4 (-37.0%)</td><td class="p-2 text-right">84.3%</td><td class="p-2 text-right">90.10%</td><td class="p-2 text-right">30.65 s</td></tr>
+              <tr><td class="p-2 font-bold">2024A</td><td class="p-2 text-right">376</td><td class="p-2 text-right">745 (608/137)</td><td class="p-2 text-right">3</td><td class="p-2 text-right text-rose-700 font-bold">93</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01155 ± 0.00064</td><td class="p-2 text-right">85,827.5 (-49.8%)</td><td class="p-2 text-right">82.5%</td><td class="p-2 text-right">97.59%</td><td class="p-2 text-right">24.38 s</td></tr>
+              <tr class="bg-slate-50/70"><td class="p-2 font-bold">2024B</td><td class="p-2 text-right">426</td><td class="p-2 text-right">758 (656/102)</td><td class="p-2 text-right">3</td><td class="p-2 text-right text-rose-700 font-bold">58</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01078 ± 0.00037</td><td class="p-2 text-right">91,860.3 (-44.9%)</td><td class="p-2 text-right">85.8%</td><td class="p-2 text-right">96.18%</td><td class="p-2 text-right">25.91 s</td></tr>
+              <tr><td class="p-2 font-bold">2025A</td><td class="p-2 text-right">384</td><td class="p-2 text-right">743 (575/168)</td><td class="p-2 text-right">2</td><td class="p-2 text-right text-rose-700 font-bold">41</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01100 ± 0.00025</td><td class="p-2 text-right">89,910.0 (-47.8%)</td><td class="p-2 text-right">88.1%</td><td class="p-2 text-right">97.01%</td><td class="p-2 text-right">24.29 s</td></tr>
+              <tr class="bg-slate-50/70"><td class="p-2 font-bold">2025B</td><td class="p-2 text-right">450</td><td class="p-2 text-right">776 (607/169)</td><td class="p-2 text-right">17</td><td class="p-2 text-right text-rose-700 font-bold">100</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.00954 ± 0.00026</td><td class="p-2 text-right">103,832.1 (-40.1%)</td><td class="p-2 text-right">81.8%</td><td class="p-2 text-right">95.67%</td><td class="p-2 text-right">22.27 s</td></tr>
+              <tr><td class="p-2 font-bold">2026A</td><td class="p-2 text-right">372</td><td class="p-2 text-right">681 (535/146)</td><td class="p-2 text-right">0</td><td class="p-2 text-right text-rose-700 font-bold">43</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01307 ± 0.00080</td><td class="p-2 text-right">75,743.4 (-49.7%)</td><td class="p-2 text-right">92.6%</td><td class="p-2 text-right">98.89%</td><td class="p-2 text-right">17.60 s</td></tr>
+              <tr class="bg-slate-50/70"><td class="p-2 font-bold">2026B</td><td class="p-2 text-right">440</td><td class="p-2 text-right">754 (596/158)</td><td class="p-2 text-right">16</td><td class="p-2 text-right text-rose-700 font-bold">79</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01028 ± 0.00021</td><td class="p-2 text-right">96,320.9 (-37.0%)</td><td class="p-2 text-right">90.3%</td><td class="p-2 text-right">95.81%</td><td class="p-2 text-right">24.72 s</td></tr>
+              <tr><td class="p-2 font-bold">2027A (Raw)</td><td class="p-2 text-right">379</td><td class="p-2 text-right">657 (503/154)</td><td class="p-2 text-right">1</td><td class="p-2 text-right text-rose-700 font-bold">185</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01318 ± 0.00052</td><td class="p-2 text-right">74,948.6 (-46.7%)</td><td class="p-2 text-right">92.7%</td><td class="p-2 text-right">98.75%</td><td class="p-2 text-right">17.42 s</td></tr>
+              <tr class="bg-emerald-50 font-semibold"><td class="p-2 font-bold text-uaemex-green">2027A (Opt B+M)</td><td class="p-2 text-right">379</td><td class="p-2 text-right">625 (497/128)</td><td class="p-2 text-right">0</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right text-emerald-700 font-bold">0</td><td class="p-2 text-right">0.01810 ± 0.00078</td><td class="p-2 text-right">54,344.6 (-52.7%)</td><td class="p-2 text-right">95.0%</td><td class="p-2 text-right">99.20%</td><td class="p-2 text-right">16.25 s</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1322,8 +1368,8 @@
           <div>• Sobrecupos eliminados: <strong>41 → 0 (-100%)</strong></div>
           <div>• Ahorro caminata docente: <strong>-9.8% (1,790 m)</strong></div>
           <div>• Ahorro caminata alumnos: <strong>-17.7% (10,380 m)</strong></div>
-          <div>• PTC en Edificios B/C: <strong>80.3% (2026A) / 93.6% (2027A)</strong></div>
-          <div>• Estabilidad semanal: <strong>98.7% (2026A) / 99.4% (2027A)</strong></div>
+          <div>• PTC en Edificios B/C: <strong>80.3% (2026A) / 95.7% (2027A)</strong></div>
+          <div>• Estabilidad semanal: <strong>98.7% (2026A) / 98.9% (2027A)</strong></div>
         </div>
       </div>
       <div class="flex justify-end pt-2">
@@ -1459,7 +1505,7 @@
         badge: 'PASO 8 DE 8 • AUTOMATIZACIÓN INTEGRAL 2027A (REGLA DE ORO)',
         tag: 'Fase 1 (Horarios) + Fase 2 (Aulas)',
         title: '8. Automatización en 1 Clic hacia 2027A: Captura sin Horarios y Daemon Watchdog',
-        subtitle: 'Simula cómo las jefaturas de carrera capturan únicamente Docente y Rango Horario dejando L, Ma, Mi, J, V, S vacías para que el sistema arme horarios y aulas en ~18 segundos.'
+        subtitle: 'Simula cómo las jefaturas de carrera capturan únicamente Docente y Rango Horario dejando L, Ma, Mi, J, V, S vacías para que el sistema arme horarios y aulas en 19.44 s.'
       }
     };
 
@@ -2092,7 +2138,7 @@
         desc: 'Prioridad institucional máxima entre restricciones blandas: ubicar a los Profesores de Tiempo Completo (PTC) en los Edificios B o C, contiguos a sus cubículos.',
         mechanism: 'Tasa marginal W_S5/W_S1 = 48.9 m y Sub-operador Memético C que intercambia PTCs en D/E con profesores de asignatura en B/C.',
         manualVal: '48 fuera de B/C (73.8% en B/C)',
-        optVal: '36 fuera de B/C (80.3% en 2026A / 93.6% en 2027A)'
+        optVal: '36 fuera de B/C (80.3% en 2026A / 95.7% en 2027A)'
       },
       {
         code: 'S₆',
@@ -2114,7 +2160,7 @@
         desc: 'Evita que una misma materia cambie de aula entre lunes, miércoles y viernes, brindando certidumbre espacial a docentes y alumnos.',
         mechanism: 'Preservada constructivamente por el operador Course-Uniform Crossover (60%) y reparada por el Sub-operador Memético A.',
         manualVal: '12 cambios semanales',
-        optVal: '9 cambios (98.7% sesiones estables en 2026A / 99.4% en 2027A)'
+        optVal: '9 cambios (98.7% sesiones estables en 2026A / 98.9% en 2027A)'
       }
     ];
 
@@ -2519,7 +2565,7 @@
       is2027Optimized = false;
       render2027Table();
       document.getElementById('daemonConsole2027').innerHTML = `
-        <div class="text-slate-400">[Watchdog Daemon] Supervisando Plantilla_Entrada_Planta_2027A.xlsx...</div>
+        <div class="text-slate-400">[Watchdog Daemon] Supervisando Plantilla_Simplificada_2027A.xlsx...</div>
         <div>&gt; Regla de Oro verificada: Columnas L, Ma, Mi, J, V, S están EN BLANCO.</div>
         <div class="text-uaemex-gold">&gt; Haz clic en "Guardar (Ctrl+G) y Optimizar" para disparar Fase 1 y Fase 2.</div>
       `;
@@ -2535,11 +2581,11 @@
       const fakeHash = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'.slice(0, 16);
 
       document.getElementById('daemonConsole2027').innerHTML = `
-        <div class="text-amber-300">[Watchdog Daemon] ¡Cambio detectado por firma de tiempo en Plantilla_Entrada_Planta_2027A.xlsx!</div>
-        <div>&gt; [FASE 1: Motor Constructivo] Filtrando 379 materias de semestres pares (2, 4, 6, 8, 10)...</div>
-        <div>&gt; [FASE 1] Sintetizando bloques dentro de RANGO_DOCENTE_LV (${rango}) para "${materia}" → H_doc = 0, H_grupo = 0.</div>
-        <div>&gt; [FASE 2: AG Memético Vectorizado] Asignando 34 aulas a 674 sesiones presenciales (Docente=${docenteVal})...</div>
-        <div class="text-white font-bold">&gt; ✓ Optimización 2027A completada en 18.40 s | 93.6% PTC en Edif B/C (161/172) | 99.4% estabilidad semanal | Hash SHA-256 Portal: ${fakeHash}...</div>
+        <div class="text-amber-300">[Watchdog Daemon] ¡Cambio detectado por firma de tiempo en Plantilla_Simplificada_2027A.xlsx!</div>
+        <div>&gt; [FASE 1: Motor Constructivo] Filtrando 379 cursos de 2027A (semestres 2, 4, 6, 8, 9, 10)...</div>
+        <div>&gt; [FASE 1] Sintetizando bloques dentro de RANGO_DOCENTE_LV (${rango}) para "${materia}" → H_doc = 0, H_grupo = 0, 73 brechas MT ≥ 2h.</div>
+        <div>&gt; [FASE 2: AG Memético Vectorizado] Asignando 34 aulas a 625 sesiones presenciales (497T/128C, Docente=${docenteVal}, BERO721215→A16 H4=0)...</div>
+        <div class="text-white font-bold">&gt; ✓ Optimización 2027A completada en 19.44 s | Fitness 0.017493 | 95.7% PTC en Edif B/C (157/164) | 98.9% estabilidad | Hash SHA-256 Portal: ${fakeHash}...</div>
       `;
     }
 
