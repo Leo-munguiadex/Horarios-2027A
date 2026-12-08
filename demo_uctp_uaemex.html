@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demo Interactiva UCTP — Facultad de Economía UAEMex (AG Memético Vectorizado)</title>
+  <title>Demo Interactiva UCTP — Facultad de Economía UAEMex (AG Memético + ML P3 + Hall + SHAP)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,18 +86,21 @@
             <span class="text-[11px] bg-emerald-800/80 text-emerald-100 px-2 py-0.5 rounded-full border border-emerald-600 font-mono">2026A → 2027A</span>
           </div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
-            Simulador Interactivo del Modelo UCTP: Algoritmo Genético Memético Vectorizado
+            Simulador Interactivo UCTP: AG Memético Vectorizado + ML No Supervisado (P3) + Hall + SHAP
           </h1>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <button id="btnAutoTour" onclick="toggleGuidedTour()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-uaemex-gold text-slate-950 hover:bg-amber-400 transition flex items-center gap-1.5 shadow">
           <span id="tourIcon">▶</span>
           <span id="tourLabel">Recorrido Guiado</span>
         </button>
+        <button onclick="goToStep(9)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-uaemex-gold transition flex items-center gap-1 shadow">
+          <span>⚡ Pipeline Nuevo</span>
+        </button>
         <button onclick="goToStep(6)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700/80 hover:bg-emerald-600 text-white border border-emerald-400/40 transition">
-          Restricciones H₁-H₃ / S₁-S₇
+          Restricciones H₁-H₄ / S₁-S₇
         </button>
         <button onclick="openModalResumen()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
           Ficha Técnica
@@ -141,13 +144,23 @@
             <span class="w-5 h-5 rounded-full bg-black/25 flex items-center justify-center font-mono text-[11px]">8</span>
             <span>Automatización 2027A</span>
           </button>
+          <button onclick="goToStep(9)" id="navStep9" class="step-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-uaemex-gold/50 text-amber-100 hover:bg-white/10 transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-uaemex-gold text-slate-950 font-bold flex items-center justify-center font-mono text-[11px]">9</span>
+            <span>Pipeline Integral</span>
+            <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-uaemex-gold text-slate-950 leading-none">NUEVO</span>
+          </button>
+          <button onclick="goToStep(10)" id="navStep10" class="step-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold border border-uaemex-gold/50 text-amber-100 hover:bg-white/10 transition flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-uaemex-gold text-slate-950 font-bold flex items-center justify-center font-mono text-[11px]">10</span>
+            <span>ML P3, Ablación y SHAP</span>
+            <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-uaemex-gold text-slate-950 leading-none">NUEVO</span>
+          </button>
         </nav>
       </div>
     </div>
 
     <!-- BARRA DE PROGRESO -->
     <div class="w-full bg-emerald-950 h-1.5">
-      <div id="progressBar" class="bg-uaemex-gold h-1.5 transition-all duration-300" style="width: 12.5%"></div>
+      <div id="progressBar" class="bg-uaemex-gold h-1.5 transition-all duration-300" style="width: 10%"></div>
     </div>
   </header>
 
@@ -159,7 +172,7 @@
       <div class="space-y-1">
         <div class="flex items-center gap-2">
           <span id="stepBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-uaemex-mint text-uaemex-green border border-uaemex-green/20">
-            PASO 1 DE 8 • PROBLEMA UCTP Y CAMPUS FÍSICO
+            PASO 1 DE 10 • PROBLEMA UCTP Y CAMPUS FÍSICO
           </span>
           <span id="stepComplexityTag" class="text-xs font-mono text-slate-500">NP-Hard • Ω = 34⁶⁸¹ ≈ 10¹⁰⁴³</span>
         </div>
@@ -438,7 +451,7 @@
             </div>
             <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
               <div class="font-bold">Invariante de Dominios Admisibles (Aᵢ)</div>
-              <p class="mt-0.5 text-[11px]">Al inicializar, cruzar y mutar, el gen <code class="font-mono">cᵢ</code> se extrae <strong>exclusivamente</strong> de su dominio precalculado <code class="font-mono">Aᵢ</code>. Así, <strong>H₂(c) ≡ 0</strong> y <strong>H₃(c) ≡ 0</strong> por construcción matemática en el 100% de las generaciones.</p>
+              <p class="mt-0.5 text-[11px]">Al inicializar, cruzar y mutar, el gen <code class="font-mono">cᵢ</code> se extrae <strong>exclusivamente</strong> de su dominio precalculado <code class="font-mono">Aᵢ</code> (incluyendo aulas fijas <code class="font-mono">H₄</code>). Así, <strong>H₂(c) ≡ 0, H₃(c) ≡ 0 y H₄(c) ≡ 0</strong> por construcción matemática en el 100% de las generaciones.</p>
             </div>
           </div>
         </div>
@@ -491,6 +504,9 @@
                 <button onclick="setDomainPreset('algebra')" class="text-[11px] px-2 py-0.5 rounded bg-white border border-slate-300 hover:border-uaemex-green text-slate-700">
                   Ej. Álgebra NIB (20, Teórica)
                 </button>
+                <button onclick="setDomainPreset('bero')" class="text-[11px] px-2 py-0.5 rounded bg-amber-50 border border-amber-300 hover:border-uaemex-green text-amber-900 font-semibold">
+                  Ej. BERO721215 (Aula Fija H₄ → A16)
+                </button>
               </div>
             </div>
           </div>
@@ -503,12 +519,12 @@
           <div id="domainRoomsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1 border-t border-slate-100">
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> En Dominio Aᵢ (Factible)</span>
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-300 inline-block"></span> Descartada por Capacidad (H₂)</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Descartada por Tipo (H₃)</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Descartada por Tipo (H₃) / H₄</span>
             </div>
-            <span id="domainFormulaText" class="font-mono text-slate-700 font-semibold">H₂ = 0 | H₃ = 0 garantizado</span>
+            <span id="domainFormulaText" class="font-mono text-slate-700 font-semibold">H₂ = 0 | H₃ = 0 | H₄ = 0 garantizado</span>
           </div>
         </div>
       </div>
@@ -756,22 +772,22 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">3 Restricciones Duras (H₁–H₃)</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">4 Restricciones Duras (H₁–H₄)</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">7 Restricciones Blandas (S₁–S₇)</span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
               Catálogo Interactivo de Restricciones Duras y Blandas del Modelo UCTP
             </h3>
             <p class="text-xs text-slate-500">
-              Haz clic en cualquier restricción para inspeccionar su formulación matemática exacta, su peso de penalización, el operador algorítmico que la resuelve y el resultado obtenido en la auditoría 2026A.
+              Haz clic en cualquier restricción para inspeccionar su formulación matemática exacta, su peso de penalización, el operador algorítmico que la resuelve y el resultado obtenido en la auditoría 2026A/2027A.
             </p>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btnFilterAll" onclick="filterConstraints('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-uaemex-green text-white transition">
-              Todas (10)
+              Todas (11)
             </button>
             <button id="btnFilterHard" onclick="filterConstraints('hard')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-rose-800 hover:bg-rose-50 transition">
-              Duras H₁–H₃ (3)
+              Duras H₁–H₄ (4)
             </button>
             <button id="btnFilterSoft" onclick="filterConstraints('soft')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-emerald-800 hover:bg-emerald-50 transition">
               Blandas S₁–S₇ (7)
@@ -792,7 +808,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <h3 class="text-base font-bold text-slate-900">Calculadora Interactiva de la Función de Aptitud (Fitness)</h3>
-              <p class="text-xs text-slate-500">Ajusta las 3 restricciones duras (H₁-H₃), las 7 blandas (S₁-S₇) y el factor de escala γ = 0.001.</p>
+              <p class="text-xs text-slate-500">Ajusta las 4 restricciones duras (H₁-H₄), las 7 blandas (S₁-S₇) y el factor de escala γ = 0.001.</p>
             </div>
             <div class="flex gap-1.5">
               <button onclick="loadFitnessPreset('manual')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
@@ -816,8 +832,8 @@
           <!-- Sliders de Restricciones Duras (H1, H2, H3) y Blandas (S1..S7) -->
           <div class="space-y-2.5 text-xs">
             <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200 space-y-2">
-              <div class="font-extrabold text-rose-900 uppercase text-[10px] tracking-wider">Restricciones Duras (Inadmisibles si &gt; 0): P_dura = 10,000·H₁ + 5,000·H₂ + 5,000·H₃</div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="font-extrabold text-rose-900 uppercase text-[10px] tracking-wider">Restricciones Duras (Inadmisibles si &gt; 0): P_dura = 10,000·H₁ + 5,000·H₂ + 5,000·H₃ + 25,000·H₄</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <div>
                   <div class="flex justify-between font-bold text-rose-900">
                     <label for="sliderH1">H₁ Colisiones:</label>
@@ -838,6 +854,13 @@
                     <span id="valH3" class="font-mono">0</span>
                   </div>
                   <input id="sliderH3" type="range" min="0" max="10" value="0" oninput="updateFitnessCalc()" class="w-full accent-rose-600 cursor-pointer" />
+                </div>
+                <div>
+                  <div class="flex justify-between font-bold text-rose-900">
+                    <label for="sliderH4">H₄ Aula Fija:</label>
+                    <span id="valH4" class="font-mono">0</span>
+                  </div>
+                  <input id="sliderH4" type="range" min="0" max="5" value="0" oninput="updateFitnessCalc()" class="w-full accent-rose-600 cursor-pointer" />
                 </div>
               </div>
             </div>
@@ -1340,39 +1363,581 @@
       </div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- PASO 9: PIPELINE INTEGRAL INTERACTIVO (LO NUEVO DEL ALGORITMO)      -->
+    <!-- =================================================================== -->
+    <section id="stepView9" class="step-section hidden space-y-6">
+      <!-- Cabecera y Mapa de Flujo Interactivo de 6 Etapas -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">ARQUITECTURA INTEGRAL ACTUALIZADA</span>
+              <span class="text-xs font-mono text-slate-500">Fase 0 → Fase 1 (Hall) → Módulo P3 (ML) → Fase 2 (AG + Optuna + H₄) → XAI SHAP → Entregables</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+              Pipeline Completo del Nuevo Algoritmo (Haz clic en cada etapa para explorarla en vivo)
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnPipeAuto" onclick="togglePipelineAutoPlay()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-uaemex-gold text-slate-950 hover:bg-amber-400 transition flex items-center gap-1.5 shadow-sm">
+              <span id="pipeAutoIcon">▶</span>
+              <span id="pipeAutoText">Simular Flujo Completo</span>
+            </button>
+            <button onclick="goToStep(10)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white transition shadow-sm">
+              Ver Dashboard ML &amp; SHAP (Paso 10) →
+            </button>
+          </div>
+        </div>
+
+        <!-- Diagrama Horizontal de 6 Nodos Conectados -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-stretch">
+          <button type="button" id="pipeNode0" onclick="selectPipelineStage(0)" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 bg-uaemex-green text-white border-uaemex-gold shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/25">FASE 0</span>
+              <span class="text-xs">📥</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Ingesta, Medias Horas y SHA-256</div>
+              <div class="text-[10px] opacity-85 mt-1">Hoja Completa → 379 cursos / 625 ses.</div>
+            </div>
+          </button>
+
+          <button type="button" id="pipeNode1" onclick="selectPipelineStage(1)" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 bg-slate-50 hover:bg-emerald-50 text-slate-800 border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">FASE 1</span>
+              <span class="text-xs">🧩</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Teorema de Hall y Reparación</div>
+              <div class="text-[10px] opacity-80 mt-1">MT ≥ 2h • Sáb ≤ 14h • 0 déficits Hall</div>
+            </div>
+          </button>
+
+          <button type="button" id="pipeNode2" onclick="selectPipelineStage(2)" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 bg-slate-50 hover:bg-sky-50 text-slate-800 border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900">MÓDULO P3</span>
+              <span class="text-xs">🧠</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">PCA(6) + K-Means++(5)</div>
+              <div class="text-[10px] opacity-80 mt-1">Sin fuga (2026A) → Priores (ρ_z, p_z)</div>
+            </div>
+          </button>
+
+          <button type="button" id="pipeNode3" onclick="selectPipelineStage(3)" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 bg-slate-50 hover:bg-amber-50 text-slate-800 border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">FASE 2</span>
+              <span class="text-xs">🧬</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">AG Memético + Optuna + H₄</div>
+              <div class="text-[10px] opacity-80 mt-1">Tensor 3D + Swaps + A16 fija (19.44 s)</div>
+            </div>
+          </button>
+
+          <button type="button" id="pipeNode4" onclick="selectPipelineStage(4)" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 bg-slate-50 hover:bg-indigo-50 text-slate-800 border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">AUDITORÍA</span>
+              <span class="text-xs">🔬</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Wilcoxon, SHAP y Deriva PSI</div>
+              <div class="text-[10px] opacity-80 mt-1">p = 0.00098 • ROC-AUC 0.8458</div>
+            </div>
+          </button>
+
+          <button type="button" id="pipeNode5" onclick="selectPipelineStage(5)" class="text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-900">SALIDA</span>
+              <span class="text-xs">📦</span>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold leading-tight">Excel + Portal Web SHA-256</div>
+              <div class="text-[10px] opacity-80 mt-1">50/50 corridas H=0 • Docs LNCS/Tesis</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- MESA DE TRABAJO INTERACTIVA SEGÚN LA ETAPA SELECCIONADA -->
+      <div id="pipelineWorkbench" class="space-y-6">
+
+        <!-- SUB-PANEL 0: FASE 0 (INGESTA, PARSER EXTENDIDO Y SHA-256) -->
+        <div id="pipePanel0" class="pipe-panel grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-uaemex-mint text-uaemex-green">
+              FASE 0 • NORMALIZACIÓN INSTITUCIONAL Y PRIVACIDAD
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">De Hojas Heterogéneas a Tensores Limpios y Anonimizados</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              El nuevo módulo de ingesta (<code class="font-mono bg-slate-100 px-1 rounded">src/data_pipeline.py</code> y <code class="font-mono bg-slate-100 px-1 rounded">optimizador_planta_2027A.py</code>) procesa tanto los 8 periodos históricos (<code class="font-mono">2023A–2026B</code>) como el corte productivo <code class="font-mono">Planta Académica Conjunta 2027A 161026.xlsx</code>.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Filtro Curricular Exacto:</strong> Selecciona únicamente los semestres pares/activos <code class="font-mono">{2, 4, 6, 8, 9, 10}</code>, incluyendo <code class="font-mono">LEID56</code> y los nuevos planes <code class="font-mono">LNIB-F26</code> (aislando <strong>379 cursos</strong> y <strong>625 sesiones presenciales</strong> en 2027A).
+              </li>
+              <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Parser Temporal Extendido:</strong> Interpreta bloques estándar (<code class="font-mono">7-9</code>), separadores decimales (<code class="font-mono">11.13</code>), <strong>medias horas</strong> (<code class="font-mono">7-8:30</code>, <code class="font-mono">9-10:30</code>) y corrige errores tipográficos reales (<code class="font-mono">"l"</code> → <code class="font-mono">15:00-17:00</code>).
+              </li>
+              <li class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong>Regla H₄ y Hashing SHA-256:</strong> Detecta prefijos RFC (<code class="font-mono">BERO721215 → Aula 16</code>) y columna <code class="font-mono">AULA_FIJA_OBLIGATORIA</code>, y anonimiza nombres/RFC con <strong>SHA-256</strong> antes del entrenamiento ML y la publicación web.
+              </li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Simulador Interactivo del Parser de Ingesta 2027A</h4>
+                <p class="text-xs text-slate-500">Haz clic en cualquier registro real de Excel para ver cómo Fase 0 lo normaliza, clasifica y anonimiza.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-uaemex-gold font-mono text-[11px] font-bold">SHA-256 + Parser v2</span>
+            </div>
+
+            <div id="parserRawSamples" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+
+            <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>ENTRADA CRUDA EXCEL (HOJA 'Completa')</span>
+                <span class="text-emerald-400">✓ NORMALIZACIÓN AUTOMÁTICA</span>
+              </div>
+              <div id="parserRawText" class="p-3 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-amber-300"></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                  <div class="text-[10px] text-slate-400">Bloque [ini, fin]</div>
+                  <div id="parserParsedBlock" class="font-mono font-bold text-emerald-300 mt-0.5"></div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                  <div class="text-[10px] text-slate-400">Modalidad / Espacio</div>
+                  <div id="parserModalidad" class="font-mono font-bold text-sky-300 mt-0.5"></div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                  <div class="text-[10px] text-slate-400">Restricción H₄</div>
+                  <div id="parserH4Tag" class="font-mono font-bold text-amber-300 mt-0.5"></div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                  <div class="text-[10px] text-slate-400">ID Docente SHA-256</div>
+                  <div id="parserShaTag" class="font-mono font-bold text-purple-300 mt-0.5 truncate"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 1: FASE 1 (TEOREMA DE HALL Y REPARACIÓN QUIRÚRGICA) -->
+        <div id="pipePanel1" class="pipe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">
+              FASE 1 • SUFICIENCIA COMBINATORIA (HALL, 1935)
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">¿Por qué verificar el Teorema de Hall antes del AG?</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Si en una franja horaria <code class="font-mono">θ</code> la demanda simultánea de un subconjunto de sesiones <code class="font-mono">U ⊆ V_θ</code> supera la oferta de aulas admisibles, <strong>ningún algoritmo genético</strong> puede alcanzar <code class="font-mono">H₁ = 0</code> sin mover horarios.
+            </p>
+            <div class="bg-slate-900 text-emerald-300 p-3 rounded-xl font-mono text-xs text-center">
+              ∀ U ⊆ V_θ : | ⋃_{i ∈ U} Aᵢ | ≥ |U|
+            </div>
+            <div class="space-y-2 text-xs text-slate-700">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <strong>Reparación Quirúrgica Mínima:</strong> En ciclos históricos saturados (<code class="font-mono">2025B</code> con 17 franjas o <code class="font-mono">2026B</code> con 16), desplaza solo entre <strong>1 y 19 sesiones</strong> hacia franjas vecinas libres, preservando el <strong>97.55%–100.0% del horario original</strong>.
+              </div>
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <strong>Reglas Temporales 2027A:</strong> Cero traslapes docente/grupo, cierre sabatino <code class="font-mono">≤ 14:00h</code> y ventana de traslado virtual <code class="font-mono">MT ≥ 2.0h</code> (<strong>73 transiciones validadas</strong>).
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Auditoría Interactiva del Teorema de Hall (2023A–2027A)</h4>
+                <p class="text-xs text-slate-500">Elige un periodo histórico y ejecuta la reparación quirúrgica para observar cómo desaparecen los déficits de aforo.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <select id="hallPeriodSelect" onchange="onHallPeriodChange()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-800">
+                  <option value="2023A">2023A (2 déficits Hall)</option>
+                  <option value="2025B" selected>2025B (17 déficits Hall — Crítico)</option>
+                  <option value="2026A">2026A (0 déficits — Entrenamiento)</option>
+                  <option value="2026B">2026B (16 déficits Hall)</option>
+                  <option value="2027A_Raw">2027A Raw (1 déficit Hall)</option>
+                  <option value="2027A_Opt">2027A Opt B+M (0 déficits)</option>
+                </select>
+                <button id="btnHallRepair" onclick="toggleHallRepair()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-uaemex-green text-white hover:bg-uaemex-dark transition shadow-sm">
+                  Ejecutar Reparación Quirúrgica
+                </button>
+              </div>
+            </div>
+
+            <div id="hallStatusBadge" class="p-3 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2"></div>
+            <div id="hallSummaryCards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            <div id="hallBarsContainer" class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
+            <div id="hallMovementsBox" class="bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono"></div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: MÓDULO P3 (PCA + K-MEANS++ + CLUSTERSPATIALPRIOR) -->
+        <div id="pipePanel2" class="pipe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900">
+              MÓDULO P3 • APRENDIZAJE NO SUPERVISADO SIN FUGA DE DATOS
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">De 8 Variables Ergonómicas a Priores Espaciales (ρ_z, p_z)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Entrenado <strong>exclusivamente sobre 2026A (n=681)</strong> mediante <code class="font-mono">SimpleImputer → StandardScaler → PCA(6 comp., 85.25% var.) → K-Means++(k=5)</code> con estabilidad entre semillas <code class="font-mono">ARI = 0.9914</code> y Silueta <code class="font-mono">0.2178</code>.
+            </p>
+            <div class="bg-slate-900 text-white p-3.5 rounded-xl font-mono text-[11px] space-y-1">
+              <div class="text-sky-300 font-bold">Muestreo Guiado por Clúster (ClusterSpatialPrior):</div>
+              <div>π_{i,r} = (1 - β_P3) · (1 / |Aᵢ|) + β_P3 · p̃_{zᵢ, b(r)}</div>
+              <div class="text-slate-400 text-[10px]">Donde β_P3* = 0.7939 calibrado con Optuna TPE (16 trials).</div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-700">Selecciona uno de los 5 regímenes descubiertos:</div>
+              <div class="grid grid-cols-1 gap-1.5">
+                <button type="button" id="p3ClusterBtn3" onclick="selectClusterP3(3)" class="p-2 rounded-xl border text-left text-xs transition"></button>
+                <button type="button" id="p3ClusterBtn4" onclick="selectClusterP3(4)" class="p-2 rounded-xl border text-left text-xs transition"></button>
+                <button type="button" id="p3ClusterBtn1" onclick="selectClusterP3(1)" class="p-2 rounded-xl border text-left text-xs transition"></button>
+                <button type="button" id="p3ClusterBtn2" onclick="selectClusterP3(2)" class="p-2 rounded-xl border text-left text-xs transition"></button>
+                <button type="button" id="p3ClusterBtn0" onclick="selectClusterP3(0)" class="p-2 rounded-xl border text-left text-xs transition"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Simulador en Vivo de Afinidad Espacial <code class="font-mono">π_{i,r}</code> (β_P3)</h4>
+                <p class="text-xs text-slate-500">Mueve el peso <code class="font-mono">β_P3</code> para observar cómo el prior no supervisado concentra las probabilidades en los edificios ideales.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setBetaP3Preset(0.0)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">Sin P3 (β=0.00)</button>
+                <button onclick="setBetaP3Preset(0.45)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200">Moderado (0.45)</button>
+                <button onclick="setBetaP3Preset(0.7939)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300">Optuna Óptimo (0.7939)</button>
+              </div>
+            </div>
+
+            <div id="p3ClusterProfileBox" class="grid grid-cols-2 sm:grid-cols-5 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center"></div>
+
+            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-200 space-y-2">
+              <div class="flex justify-between text-xs font-bold text-sky-950">
+                <label for="sliderBetaP3">Intensidad del Prior Espacial (cluster_bias β_P3):</label>
+                <span id="valBetaP3" class="font-mono text-sm text-sky-800">0.7939</span>
+              </div>
+              <input id="sliderBetaP3" type="range" min="0" max="1" step="0.01" value="0.79" oninput="updatePriorBetaSim()" class="w-full accent-sky-700 cursor-pointer" />
+              <div id="p3PriorFormulaLive" class="text-[11px] font-mono text-sky-900"></div>
+            </div>
+
+            <div id="p3PriorBars" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: FASE 2 (AG MEMÉTICO SIMD + OPTUNA + H4) -->
+        <div id="pipePanel3" class="pipe-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-uaemex-goldlight text-amber-900 border border-amber-300">
+              FASE 2 • OPTIMIZADOR MEMÉTICO VECTORIZADO + OPTUNA TPE
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900">Calibración Bayesiana sin Fuga y Garantía H₄</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Los hiperparámetros de <code class="font-mono">MemeticVectorizedRoomGA</code> fueron sintonizados exclusivamente sobre <code class="font-mono">2026A</code> (16 ensayos TPE en Optuna) antes de evaluarlos ciegamente en <code class="font-mono">2027A</code>.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-slate-900 text-white">
+                <div class="text-[10px] text-slate-400">Cruza Híbrida (p_c*)</div>
+                <div class="text-base font-extrabold text-uaemex-gold">0.8734</div>
+                <div class="text-[10px] text-emerald-300">Rango [0.72, 0.95]</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 text-white">
+                <div class="text-[10px] text-slate-400">Mutación Guiada (p_m*)</div>
+                <div class="text-base font-extrabold text-uaemex-gold">0.5342</div>
+                <div class="text-[10px] text-emerald-300">Rango [0.20, 0.55]</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 text-white">
+                <div class="text-[10px] text-slate-400">Torneo (k*)</div>
+                <div class="text-base font-extrabold text-uaemex-gold">4</div>
+                <div class="text-[10px] text-emerald-300">Producción 2027A: k=3</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900 text-white">
+                <div class="text-[10px] text-slate-400">Sesgo P3 (β_P3*)</div>
+                <div class="text-base font-extrabold text-uaemex-gold">0.7939</div>
+                <div class="text-[10px] text-emerald-300">Rango [0.35, 0.90]</div>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+              <strong>Invariante H₄ (Aula Fija):</strong> El prefijo RFC <code class="font-mono font-bold">BERO721215</code> queda fijado en <code class="font-mono">Aᵢ = {A16}</code> desde la generación 0 (<strong>5/5 sesiones</strong> asignadas en Aula 16, peso <code class="font-mono">25,000 pts</code>).
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <h4 class="text-base font-bold text-slate-900">Escalera Interactiva de Evolución del Algoritmo (2027A, 10 Semillas)</h4>
+              <p class="text-xs text-slate-500">Haz clic en cada escalón para ver qué componente se agrega y cuánto mejora el Fitness y la Ergonomía.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" id="escaleraBtn0" onclick="selectEscaleraStep(0)" class="p-2.5 rounded-xl border text-left text-xs transition"></button>
+              <button type="button" id="escaleraBtn1" onclick="selectEscaleraStep(1)" class="p-2.5 rounded-xl border text-left text-xs transition"></button>
+              <button type="button" id="escaleraBtn2" onclick="selectEscaleraStep(2)" class="p-2.5 rounded-xl border text-left text-xs transition"></button>
+              <button type="button" id="escaleraBtn3" onclick="selectEscaleraStep(3)" class="p-2.5 rounded-xl border text-left text-xs transition"></button>
+            </div>
+            <div id="escaleraDetailBox" class="bg-slate-900 text-white rounded-2xl p-4 space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 4: AUDITORÍA ESTADÍSTICA, XAI SHAP Y DERIVA PSI -->
+        <div id="pipePanel4" class="pipe-panel hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-900">
+                AUDITORÍA CIENTÍFICA • WILCOXON + XAI SHAP + EQUIDAD + PSI
+              </div>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1">Validación Estadística y Explicabilidad Out-of-Time (2026A → 2027A)</h4>
+            </div>
+            <button onclick="goToStep(10)" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white transition shadow">
+              Abrir Dashboard Completo con Gráficas (Paso 10) →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+              <div class="font-bold text-emerald-900">Prueba Pareada de Wilcoxon</div>
+              <div class="text-2xl font-extrabold font-mono text-emerald-700">p = 0.00098</div>
+              <p class="text-[11px] text-emerald-900">W = 55.0 en 10 semillas PCG64 tanto en 2026A como en 2027A (Con P3 vs Sin P3).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-1">
+              <div class="font-bold text-sky-900">Subrogado RandomForest_Con_P3</div>
+              <div class="text-2xl font-extrabold font-mono text-sky-700">ROC 0.8458</div>
+              <p class="text-[11px] text-sky-900">PR-AUC = 0.9390 • F1-macro = 0.7608 • Exactitud = 83.84% al predecir zona B/C en 2027A.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1">
+              <div class="font-bold text-indigo-900">Top Predictoras |SHAP|</div>
+              <div class="text-lg font-extrabold font-mono text-indigo-800">es_computo (0.0581)</div>
+              <p class="text-[11px] text-indigo-900">Seguida de PC4 (0.0369), concurrencia_slot (0.0285), cluster_id_3 (0.0237) y cluster_id_4 (0.0232).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
+              <div class="font-bold text-amber-900">Deriva Temporal (PSI)</div>
+              <div class="text-lg font-extrabold font-mono text-amber-800">5 Estables / 1 Alta</div>
+              <p class="text-[11px] text-amber-900">Saturación relativa estable (PSI=0.0973); alerta en estudiantes_inscritos (PSI=0.5801).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 5: ENTREGABLES PRODUCTIVOS Y CIENTÍFICOS -->
+        <div id="pipePanel5" class="pipe-panel hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-900">
+              ENTREGABLES AUTOMATIZADOS Y DOCUMENTACIÓN
+            </div>
+            <h4 class="text-base font-extrabold text-slate-900 mt-1">Ecosistema Completo Generado por el Pipeline</h4>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+              <div class="font-extrabold text-uaemex-green text-sm">📊 Libros Excel Institucionales</div>
+              <ul class="space-y-1.5 text-[11px] text-slate-700">
+                <li>• <code class="font-mono font-bold">Plantilla_Entrada_Planta_2027A.xlsx</code>: Captura limpia por jefaturas.</li>
+                <li>• <code class="font-mono font-bold">Horario_Generado_Planta_2027A.xlsx</code>: Horarios y aulas libres de choques (<code class="font-mono">H=0</code>).</li>
+                <li>• <code class="font-mono font-bold">Planta Académica Conjunta 2027A_OPTIMIZADA.xlsx</code>: Preserva fórmulas <code class="font-mono">Mapeo</code> y <code class="font-mono">PUERTAS</code>.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+              <div class="font-extrabold text-sky-900 text-sm">🌐 Portal Web Público (SHA-256)</div>
+              <ul class="space-y-1.5 text-[11px] text-slate-700">
+                <li>• <code class="font-mono font-bold">Buscador_Horarios_Planta_2027A.html</code> e <code class="font-mono font-bold">index.html</code>.</li>
+                <li>• Consulta por licenciatura (<code class="font-mono">ACT, ECO, NIB, REI, REID</code>), semestre, grupo o aula.</li>
+                <li>• Soporte de medias horas (<code class="font-mono">7-8:30</code>) y protección criptográfica <strong>SHA-256</strong> de identidad docente.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+              <div class="font-extrabold text-amber-900 text-sm">🎓 Validación y Publicación</div>
+              <ul class="space-y-1.5 text-[11px] text-slate-700">
+                <li>• <strong>Serie Histórica 2023A–2027A:</strong> 50/50 corridas con <code class="font-mono">H=0</code> y ahorro <code class="font-mono">-37.0% a -52.7%</code>.</li>
+                <li>• <strong>Artículo Springer LNCS:</strong> <code class="font-mono">Articulo_Optimizacion_UCTP_UAEMex.pdf</code>.</li>
+                <li>• <strong>Informe Técnico y Anteproyecto:</strong> Código modular en <code class="font-mono">S17_Proyecto_Integrador_Examen_Final</code> y <code class="font-mono">ANTEPROYECTO/Tesis</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PASO 10: DASHBOARD ML (P3), ABLACIÓN WILCOXON, SHAP Y DERIVA PSI   -->
+    <!-- =================================================================== -->
+    <section id="stepView10" class="step-section hidden space-y-6">
+      <!-- BLOQUE A: SELECCIÓN DEL MODELO NO SUPERVISADO (PCA + K=2..8) -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900">BLOQUE A • MÓDULO P3 (ENTRENADO EN 2026A SIN FUGA)</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-1">Selección Rigurosa de PCA (6 comp., 85.25%) y Clustering (k = 5, ARI = 0.9914)</h3>
+          </div>
+          <span class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono font-bold text-emerald-800">
+            k* = 5: Silueta KM 0.2178 • Ward máx 0.2081 • DB 1.4821
+          </span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-800 mb-2">Varianza Explicada Acumulada PCA (8 Variables Ergonómicas)</h4>
+            <div class="relative h-64">
+              <canvas id="chartPcaVar"></canvas>
+            </div>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-800 mb-2">Comparativa Multi-Algoritmo y Estabilidad (k = 2..8, 20 semillas)</h4>
+            <div class="relative h-64">
+              <canvas id="chartKSelection"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE B: ESTUDIO DE ABLACIÓN MULTI-SEMILLA Y WILCOXON -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900">BLOQUE B • ABLACIÓN ESTADÍSTICA (10 SEMILLAS PCG64)</span>
+            <h3 class="text-base font-extrabold text-slate-900 mt-1">Impacto Marginal de Operadores Meméticos y Guiado P3 (Wilcoxon p = 0.00098)</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnAbl2026" onclick="setAblationPeriod('2026a')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Periodo 2026A (Train/Val)
+            </button>
+            <button id="btnAbl2027" onclick="setAblationPeriod('2027a')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-uaemex-green text-white transition">
+              Periodo 2027A (Prueba Ciega)
+            </button>
+          </div>
+        </div>
+
+        <div id="ablKpiStrip" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="text-xs font-bold text-slate-800 mb-2">Penalización Blanda Media (P_blanda — menor es mejor)</h4>
+            <div class="relative h-64">
+              <canvas id="chartAblation"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-6 overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="bg-uaemex-dark text-white">
+                  <th class="p-2.5">Método</th>
+                  <th class="p-2.5 text-right">Fitness (Media ± DE)</th>
+                  <th class="p-2.5 text-right">P_blanda</th>
+                  <th class="p-2.5 text-right">PTC B/C</th>
+                  <th class="p-2.5 text-right">Estab. S₇</th>
+                </tr>
+              </thead>
+              <tbody id="ablTableBody" class="divide-y divide-slate-200 font-mono text-[11px]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE C Y D: XAI SHAP + EQUIDAD Y DERIVA PSI -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- BLOQUE C: EXPLICABILIDAD SHAP -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-900">BLOQUE C • EXPLICABILIDAD XAI (2027A)</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-1">Surrogado RandomForest_Con_P3 + Top 10 SHAP</h3>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="btnShapVal" onclick="setShapMetric('shap')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-700 text-white transition">|SHAP| Medio</button>
+              <button id="btnShapPerm" onclick="setShapMetric('perm')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Caída ROC-AUC</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[10px] text-indigo-700 font-bold">ROC-AUC</div>
+              <div class="font-mono font-extrabold text-indigo-950 text-sm">0.8458</div>
+            </div>
+            <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[10px] text-indigo-700 font-bold">PR-AUC</div>
+              <div class="font-mono font-extrabold text-indigo-950 text-sm">0.9390</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-500 font-bold">F1-macro</div>
+              <div class="font-mono font-extrabold text-slate-800 text-sm">0.7608</div>
+            </div>
+            <div class="p-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-500 font-bold">Exactitud</div>
+              <div class="font-mono font-extrabold text-slate-800 text-sm">83.84%</div>
+            </div>
+          </div>
+
+          <div class="relative h-64 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <canvas id="chartShapTop10"></canvas>
+          </div>
+          <div id="shapInsightBox" class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950"></div>
+        </div>
+
+        <!-- BLOQUE D: EQUIDAD Y DERIVA PSI -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">BLOQUE D • EQUIDAD Y DERIVA (2026A → 2027A)</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-1">Auditoría de Equidad y Monitoreo PSI / KS</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btnAuditDrift" onclick="setAuditTab('drift')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-uaemex-green text-white transition">Deriva PSI</button>
+              <button id="btnAuditDoc" onclick="setAuditTab('fairness_doc')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Por Docente</button>
+              <button id="btnAuditLic" onclick="setAuditTab('fairness_lic')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Por Licenciatura</button>
+            </div>
+          </div>
+
+          <div id="auditContainer" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL DE FICHA TÉCNICA RESUMIDA -->
   <div id="modalResumen" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <span class="text-xs font-bold uppercase text-uaemex-green">Facultad de Economía • UAEMex</span>
-          <h3 class="text-lg font-extrabold text-slate-900">Ficha Técnica del Algoritmo Genético Memético Vectorizado</h3>
+          <h3 class="text-lg font-extrabold text-slate-900">Ficha Técnica Integral: AG Memético + ML No Supervisado P3 + Hall + SHAP</h3>
         </div>
         <button onclick="closeModalResumen()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <div class="font-bold text-slate-900">Parámetros Evolutivos</div>
-          <div>• Población (<code class="font-mono">pop_size</code>): <strong>100 individuos</strong></div>
-          <div>• Generaciones (<code class="font-mono">n_generations</code>): <strong>150</strong></div>
-          <div>• Tasa de Cruza (<code class="font-mono">crossover_rate</code>): <strong>0.88</strong></div>
-          <div>• Tasa de Mutación (<code class="font-mono">mutation_rate</code>): <strong>0.40</strong></div>
-          <div>• Elitismo (<code class="font-mono">elite_count</code>): <strong>6 individuos</strong></div>
-          <div>• Torneo (<code class="font-mono">tournament_k</code>): <strong>k = 3</strong></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">Motor Evolutivo y Calibración Optuna TPE</div>
+          <div>• Población / Generaciones: <strong>P=100–110, G=150</strong></div>
+          <div>• Optuna TPE (16 trials 2026A): <code class="font-mono">p_c=0.8734, p_m=0.5342, k=4</code></div>
+          <div>• Sesgo espacial P3 óptimo: <code class="font-mono">β_P3 = 0.7939</code></div>
+          <div>• Producción 2027A: <code class="font-mono">p_c=0.88, p_m=0.40, E=6, k=3</code></div>
+          <div>• Restricción <code class="font-mono">H₄</code> Aula Fija: <strong>BERO721215 → A16 (25,000 pts)</strong></div>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <div class="font-bold text-slate-900">Métricas Clave Auditadas (2026A)</div>
-          <div>• Tiempo total de ejecución: <strong>18.06 s</strong></div>
-          <div>• Sobrecupos eliminados: <strong>41 → 0 (-100%)</strong></div>
-          <div>• Ahorro caminata docente: <strong>-9.8% (1,790 m)</strong></div>
-          <div>• Ahorro caminata alumnos: <strong>-17.7% (10,380 m)</strong></div>
-          <div>• PTC en Edificios B/C: <strong>80.3% (2026A) / 95.7% (2027A)</strong></div>
-          <div>• Estabilidad semanal: <strong>98.7% (2026A) / 98.9% (2027A)</strong></div>
+        <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1">
+          <div class="font-bold text-sky-950">Módulo P3 (Sin Fuga) y Auditoría XAI</div>
+          <div>• Reducción PCA: <strong>6 comp. (85.25% varianza en 2026A)</strong></div>
+          <div>• K-Means++ (<code class="font-mono">k=5</code>): <strong>Silueta 0.2178 • ARI 0.9914</strong></div>
+          <div>• Ablación Wilcoxon (10 sem.): <strong>W=55, p = 0.00098</strong></div>
+          <div>• Surrogado <code class="font-mono">RandomForest_Con_P3</code>: <strong>ROC-AUC 0.8458</strong></div>
+          <div>• Precisión-Recall / Exactitud: <strong>PR-AUC 0.9390 • 83.84%</strong></div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+          <div class="font-bold text-emerald-950">Validación Longitudinal (2023A–2027A)</div>
+          <div>• Factibilidad estricta: <strong>50/50 corridas con H=0</strong></div>
+          <div>• Ahorro <code class="font-mono">P_blanda</code> vs Greedy: <strong>-37.0% a -52.7%</strong></div>
+          <div>• PTC en B/C (2027A prod.): <strong>95.7% (157/164) en 19.44 s</strong></div>
+          <div>• Estabilidad semanal <code class="font-mono">S₇</code>: <strong>98.9% (2027A) / 99.2% (Opt)</strong></div>
+          <div>• Top SHAP: <code class="font-mono">es_computo (0.0581), PC4 (0.0369)</code></div>
         </div>
       </div>
-      <div class="flex justify-end pt-2">
+      <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+        <div class="flex gap-2">
+          <button onclick="closeModalResumen(); goToStep(9);" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-uaemex-gold text-slate-950 hover:bg-amber-400 transition">
+            ⚡ Explorar Pipeline Nuevo (Paso 9)
+          </button>
+          <button onclick="closeModalResumen(); goToStep(10);" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-700 text-white hover:bg-sky-800 transition">
+            📊 Dashboard ML &amp; SHAP (Paso 10)
+          </button>
+        </div>
         <button onclick="closeModalResumen()" class="px-4 py-2 rounded-xl text-xs font-bold bg-uaemex-green text-white hover:bg-uaemex-dark transition">
           Cerrar Ficha
         </button>
@@ -1455,63 +2020,79 @@
     // -----------------------------------------------------------------------
     // 2. NAVEGACIÓN ENTRE LOS 8 PASOS Y RECORRIDO GUIADO
     // -----------------------------------------------------------------------
+    const TOTAL_STEPS = 10;
     let currentStep = 1;
     let guidedTourTimer = null;
 
     const STEP_META = {
       1: {
-        badge: 'PASO 1 DE 8 • PROBLEMA UCTP Y CAMPUS FÍSICO',
+        badge: 'PASO 1 DE 10 • PROBLEMA UCTP Y CAMPUS FÍSICO',
         tag: 'NP-Hard • Ω = 34⁶⁸¹ ≈ 10¹⁰⁴³',
         title: '1. El Problema UCTP en la Facultad de Economía y Distancias Peatonales Efectivas',
         subtitle: 'Explora las 372 Unidades de Aprendizaje, las 34 aulas distribuidas en 4 edificios sobre el Cerro de Coatepec y simula el cálculo de distancia peatonal efectiva con penalización biomecánica vertical de 15 m por piso.'
       },
       2: {
-        badge: 'PASO 2 DE 8 • CODIFICACIÓN E INVARIANTE DE FACTIBILIDAD',
-        tag: 'H₂(c) ≡ 0 • H₃(c) ≡ 0',
+        badge: 'PASO 2 DE 10 • CODIFICACIÓN E INVARIANTE DE FACTIBILIDAD',
+        tag: 'H₂(c) ≡ 0 • H₃(c) ≡ 0 • H₄(c) ≡ 0',
         title: '2. Representación Cromosómica e Invariante de Dominios Admisibles (Aᵢ)',
-        subtitle: 'En lugar de permitir asignaciones inválidas y penalizarlas después, cada gen cᵢ extrae sus valores exclusivamente del subconjunto de aulas compatibles en tipo y capacidad.'
+        subtitle: 'En lugar de permitir asignaciones inválidas y penalizarlas después, cada gen cᵢ extrae sus valores exclusivamente del subconjunto de aulas compatibles en tipo, capacidad y aula fija H₄.'
       },
       3: {
-        badge: 'PASO 3 DE 8 • VECTORIZACIÓN MATRICIAL 3D EN NUMPY',
+        badge: 'PASO 3 DE 10 • VECTORIZACIÓN MATRICIAL 3D EN NUMPY',
         tag: 'Broadcasting (P, N, N) • < 20 ms',
         title: '3. Evaluación Simultánea en Paralelo con Tensores 3D en NumPy',
         subtitle: 'Reemplaza 3.47 mil millones de iteraciones en bucles de Python por operaciones matriciales SIMD en C/Fortran, acelerando la evaluación más de 60 veces.'
       },
       4: {
-        badge: 'PASO 4 DE 8 • OPERADOR DE CRUZA HÍBRIDA ADAPTATIVA',
+        badge: 'PASO 4 DE 10 • OPERADOR DE CRUZA HÍBRIDA ADAPTATIVA',
         tag: '60% Course-Uniform • 40% Day-Block',
         title: '4. Operador de Cruza Híbrida: Course-Uniform & Day-Block Crossover',
         subtitle: 'Combina progenitores preservando la estabilidad semanal de aula por materia (S₇ = 0) y heredando días enteros libres de colisiones (H₁ = 0).'
       },
       5: {
-        badge: 'PASO 5 DE 8 • BÚSQUEDA LOCAL MEMÉTICA Y AUGMENTING SWAPS',
+        badge: 'PASO 5 DE 10 • BÚSQUEDA LOCAL MEMÉTICA Y AUGMENTING SWAPS',
         tag: 'Saturación 100% (26/26 Aulas)',
         title: '5. Búsqueda Local Memética con Cadenas de Intercambio (Augmenting Swaps)',
         subtitle: 'En Lunes y Miércoles de 11:00 a 13:00 hrs las 26 aulas teóricas están al 100% de ocupación. Los Augmenting Swaps destraban sobrecupos mediante intercambios en cadena.'
       },
       6: {
-        badge: 'PASO 6 DE 8 • FUNCIÓN OBJETIVO Y CALIBRACIÓN AHP DE SAATY',
-        tag: 'CR = 0.053 < 0.10 • γ = 0.001',
+        badge: 'PASO 6 DE 10 • FUNCIÓN OBJETIVO Y CALIBRACIÓN AHP DE SAATY',
+        tag: 'CR = 0.053 < 0.10 • γ = 0.001 • H₁–H₄',
         title: '6. Función de Aptitud (Fitness), Pesos AHP de Saaty y Tasas Marginales',
-        subtitle: 'Jerarquización multicriterio validada matemáticamente y escalada con el factor γ = 0.001 para amplificar el gradiente selectivo en el torneo.'
+        subtitle: 'Jerarquización multicriterio validada matemáticamente con 4 restricciones duras (H₁–H₄) y 7 blandas (S₁–S₇), escalada con γ = 0.001 para amplificar el gradiente selectivo.'
       },
       7: {
-        badge: 'PASO 7 DE 8 • CONVERGENCIA EVOLUTIVA Y AUDITORÍA 2026A',
+        badge: 'PASO 7 DE 10 • CONVERGENCIA EVOLUTIVA Y AUDITORÍA 2026A',
         tag: '150 Generaciones • 18.06 s',
         title: '7. Resultados Reales sobre la Planta 2026A: Asignación Manual vs. AG Memético',
         subtitle: 'Reproduce las 150 generaciones reales del modelo y compara la eliminación de los 41 sobrecupos, el ahorro de caminata (-9.8% docente / -17.7% alumnos) y la prioridad PTC.'
       },
       8: {
-        badge: 'PASO 8 DE 8 • AUTOMATIZACIÓN INTEGRAL 2027A (REGLA DE ORO)',
-        tag: 'Fase 1 (Horarios) + Fase 2 (Aulas)',
-        title: '8. Automatización en 1 Clic hacia 2027A: Captura sin Horarios y Daemon Watchdog',
-        subtitle: 'Simula cómo las jefaturas de carrera capturan únicamente Docente y Rango Horario dejando L, Ma, Mi, J, V, S vacías para que el sistema arme horarios y aulas en 19.44 s.'
+        badge: 'PASO 8 DE 10 • AUTOMATIZACIÓN INTEGRAL 2027A (REGLA DE ORO)',
+        tag: 'Fase 1 (Horarios) + Fase 2 (Aulas) + 2023A–2027A',
+        title: '8. Automatización en 1 Clic hacia 2027A y Validación Histórica 2023A–2027A',
+        subtitle: 'Simula cómo las jefaturas de carrera capturan únicamente Docente y Rango Horario dejando L, Ma, Mi, J, V, S vacías, y revisa las 50 corridas reproducibles (H=0).'
+      },
+      9: {
+        badge: 'PASO 9 DE 10 • PIPELINE INTEGRAL DEL NUEVO ALGORITMO',
+        tag: 'Fase 0 → Fase 1 Hall → Módulo P3 → Fase 2 + Optuna → SHAP',
+        title: '9. Pipeline Interactivo de Extremo a Extremo: De Excel Crudo a Portal SHA-256',
+        subtitle: 'Explora paso a paso cada bloque nuevo implementado: parser de medias horas, Teorema de Hall, clustering PCA+K-Means++ (P3), calibración Optuna TPE, H₄ y entregables.'
+      },
+      10: {
+        badge: 'PASO 10 DE 10 • DASHBOARD ML (P3), ABLACIÓN, SHAP Y DERIVA PSI',
+        tag: 'Wilcoxon p = 0.00098 • ROC-AUC 0.8458 • ARI 0.9914',
+        title: '10. Evidencia Científica del Nuevo Algoritmo: Clustering P3, Ablación y XAI',
+        subtitle: 'Inspecciona interactivamente la selección de k=5, la ablación multi-semilla con prueba de Wilcoxon, los valores SHAP de RandomForest y la deriva PSI entre 2026A y 2027A.'
       }
     };
 
     function goToStep(stepNum) {
+      if (stepNum !== 9 && typeof pipeAutoTimer !== 'undefined' && pipeAutoTimer) {
+        togglePipelineAutoPlay();
+      }
       currentStep = stepNum;
-      for (let i = 1; i <= 8; i++) {
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
         const view = document.getElementById('stepView' + i);
         const navBtn = document.getElementById('navStep' + i);
         if (view) {
@@ -1528,14 +2109,19 @@
       document.getElementById('stepComplexityTag').textContent = meta.tag;
       document.getElementById('stepTitle').textContent = meta.title;
       document.getElementById('stepSubtitle').textContent = meta.subtitle;
-      document.getElementById('progressBar').style.width = ((stepNum / 8) * 100) + '%';
+      document.getElementById('progressBar').style.width = ((stepNum / TOTAL_STEPS) * 100) + '%';
 
       document.getElementById('btnPrevStep').disabled = (stepNum === 1);
-      document.getElementById('btnNextStep').textContent = (stepNum === 8) ? 'Volver al Paso 1 ↺' : 'Siguiente Paso →';
+      document.getElementById('btnNextStep').textContent = (stepNum === TOTAL_STEPS) ? 'Volver al Paso 1 ↺' : 'Siguiente Paso →';
 
       if (stepNum === 7) {
         setTimeout(() => {
           initOrUpdateCharts();
+        }, 50);
+      }
+      if (stepNum === 10) {
+        setTimeout(() => {
+          initStep10Charts();
         }, 50);
       }
     }
@@ -1545,7 +2131,7 @@
     }
 
     function nextStep() {
-      if (currentStep < 8) goToStep(currentStep + 1);
+      if (currentStep < TOTAL_STEPS) goToStep(currentStep + 1);
       else goToStep(1);
     }
 
@@ -1657,8 +2243,10 @@
     // 4. PASO 2: SIMULADOR DE DOMINIO ADMISIBLE A_i
     // -----------------------------------------------------------------------
     let currentDomainTipo = 'Aula_Teorica';
+    let isDomainPinnedH4 = false;
 
-    function setDomainTipo(tipo) {
+    function setDomainTipo(tipo, keepPinned = false) {
+      if (!keepPinned) isDomainPinnedH4 = false;
       currentDomainTipo = tipo;
       const btnT = document.getElementById('btnTipoTeorica');
       const btnC = document.getElementById('btnTipoComputo');
@@ -1669,22 +2257,27 @@
         btnC.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-uaemex-green text-white border border-uaemex-green transition';
         btnT.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition';
       }
-      updateDomainSim();
+      updateDomainSim(!keepPinned);
     }
 
     function setDomainPreset(presetKey) {
       const presets = {
-        micro: { inscritos: 42, tipo: 'Aula_Teorica', title: 'Microeconomía I (ACT) — 42 estudiantes • Requiere Aula_Teorica' },
-        econometria: { inscritos: 38, tipo: 'Sala_Computo', title: 'Econometría I (ECO) — 38 estudiantes • Requiere Sala_Computo' },
-        algebra: { inscritos: 20, tipo: 'Aula_Teorica', title: 'Álgebra Superior (NIB) — 20 estudiantes • Requiere Aula_Teorica' }
+        micro: { inscritos: 42, tipo: 'Aula_Teorica', pinned: false, title: 'Microeconomía I (ACT) — 42 estudiantes • Requiere Aula_Teorica' },
+        econometria: { inscritos: 38, tipo: 'Sala_Computo', pinned: false, title: 'Econometría I (ECO) — 38 estudiantes • Requiere Sala_Computo' },
+        algebra: { inscritos: 20, tipo: 'Aula_Teorica', pinned: false, title: 'Álgebra Superior (NIB) — 20 estudiantes • Requiere Aula_Teorica' },
+        bero: { inscritos: 30, tipo: 'Aula_Teorica', pinned: true, title: 'Docente BERO721215 (2027A) — Regla institucional H₄ → Aula Fija A16 (Edif C P2)' }
       };
       const p = presets[presetKey] || presets.micro;
+      isDomainPinnedH4 = p.pinned;
       document.getElementById('sliderInscritos').value = p.inscritos;
       document.getElementById('domainPresetTitle').textContent = 'Caso activo: ' + p.title;
-      setDomainTipo(p.tipo);
+      setDomainTipo(p.tipo, p.pinned);
     }
 
-    function updateDomainSim() {
+    function updateDomainSim(clearPinOnManual = true) {
+      if (clearPinOnManual && typeof event !== 'undefined' && event && event.type === 'input') {
+        isDomainPinnedH4 = false;
+      }
       const inscritos = parseInt(document.getElementById('sliderInscritos').value, 10);
       document.getElementById('labelInscritosVal').textContent = inscritos + ' alumnos';
 
@@ -1696,7 +2289,7 @@
       AULAS_CATALOG.forEach(a => {
         const sameTipo = (a.tipo === currentDomainTipo);
         const enoughCap = (a.cap >= inscritos);
-        const isAdmissible = sameTipo && enoughCap;
+        const isAdmissible = isDomainPinnedH4 ? (a.id === 'A16') : (sameTipo && enoughCap);
         if (isAdmissible) {
           validCount++;
           validIds.push(a.id);
@@ -1705,8 +2298,13 @@
         let cardClass = 'p-2 rounded-xl border text-center room-pill ';
         let statusTag = '';
         if (isAdmissible) {
-          cardClass += 'bg-emerald-600 text-white border-emerald-700 shadow-sm';
-          statusTag = '✓ Admisible';
+          cardClass += isDomainPinnedH4
+            ? 'bg-amber-500 text-slate-950 border-amber-700 shadow-sm font-bold'
+            : 'bg-emerald-600 text-white border-emerald-700 shadow-sm';
+          statusTag = isDomainPinnedH4 ? '📌 Fija H₄' : '✓ Admisible';
+        } else if (isDomainPinnedH4) {
+          cardClass += 'bg-slate-100 text-slate-400 border-slate-200 opacity-55';
+          statusTag = '✗ Restringida H₄';
         } else if (!sameTipo) {
           cardClass += 'bg-slate-100 text-slate-400 border-slate-200 opacity-60';
           statusTag = '✗ Tipo H₃';
@@ -2086,6 +2684,17 @@
         optVal: '0 clases erróneas (100% compatible)'
       },
       {
+        code: 'H₄',
+        type: 'hard',
+        name: 'Aula Fija Obligatoria (BERO721215 → A16)',
+        weight: 'W_H4 = 25,000 pts / violación',
+        formula: 'H₄(c) = Σ_{i ∈ F} I(cᵢ ≠ r_i^{fijo})  ≡  0 (por Invariante Aᵢ = {A16})',
+        desc: 'Garantiza asignaciones institucionales o de accesibilidad inamovibles (ej. docente BERO721215 fijado estrictamente en Aula 16, Edificio C).',
+        mechanism: 'Colapsa el dominio admisible Aᵢ a un singleton {r_i^{fijo}} en VectorizedTimetablingEngine; en 2027A logra 5/5 sesiones en A16.',
+        manualVal: 'Regla productiva 2027A',
+        optVal: '0 violaciones (5/5 sesiones en A16)'
+      },
+      {
         code: 'S₁',
         type: 'soft',
         name: 'Distancia Peatonal Docente Consecutiva',
@@ -2283,6 +2892,7 @@
         document.getElementById('sliderH1').value = 0;
         document.getElementById('sliderH2').value = 41;
         document.getElementById('sliderH3').value = 2;
+        document.getElementById('sliderH4').value = 0;
         document.getElementById('sliderS1').value = 1985;
         document.getElementById('sliderS2').value = 12615;
         document.getElementById('sliderS3').value = 8531;
@@ -2294,6 +2904,7 @@
         document.getElementById('sliderH1').value = 0;
         document.getElementById('sliderH2').value = 0;
         document.getElementById('sliderH3').value = 0;
+        document.getElementById('sliderH4').value = 0;
         document.getElementById('sliderS1').value = 3375;
         document.getElementById('sliderS2').value = 13370;
         document.getElementById('sliderS3').value = 8246;
@@ -2305,6 +2916,7 @@
         document.getElementById('sliderH1').value = 0;
         document.getElementById('sliderH2').value = 0;
         document.getElementById('sliderH3').value = 0;
+        document.getElementById('sliderH4').value = 0;
         document.getElementById('sliderS1').value = 1790;
         document.getElementById('sliderS2').value = 10380;
         document.getElementById('sliderS3').value = 8504;
@@ -2320,6 +2932,7 @@
       const h1 = parseInt(document.getElementById('sliderH1').value, 10);
       const h2 = parseInt(document.getElementById('sliderH2').value, 10);
       const h3 = parseInt(document.getElementById('sliderH3').value, 10);
+      const h4 = parseInt(document.getElementById('sliderH4').value, 10);
       const s1 = parseInt(document.getElementById('sliderS1').value, 10);
       const s2 = parseInt(document.getElementById('sliderS2').value, 10);
       const s3 = parseInt(document.getElementById('sliderS3').value, 10);
@@ -2332,6 +2945,7 @@
       document.getElementById('valH1').textContent = h1;
       document.getElementById('valH2').textContent = h2;
       document.getElementById('valH3').textContent = h3;
+      document.getElementById('valH4').textContent = h4;
       document.getElementById('valS1').textContent = s1.toLocaleString() + ' m';
       document.getElementById('valS2').textContent = s2.toLocaleString() + ' m';
       document.getElementById('valS3').textContent = s3.toLocaleString() + ' but';
@@ -2340,7 +2954,7 @@
       document.getElementById('valS6').textContent = s6.toFixed(1) + ' pts';
       document.getElementById('valS7').textContent = s7 + ' cambios';
 
-      const penDura = 10000 * h1 + 5000 * h2 + 5000 * h3;
+      const penDura = 10000 * h1 + 5000 * h2 + 5000 * h3 + 25000 * h4;
       const penBlanda = 4.5 * s1 + 2.5 * s2 + 0.1 * s3 + 35.0 * s4 + 220.0 * s5 + 25.0 * s6 + 180.0 * s7;
       const gamma = useGamma ? 0.001 : 1.0;
       const denom = 1.0 + penDura + gamma * penBlanda;
@@ -2649,6 +3263,795 @@
     }
 
     // -----------------------------------------------------------------------
+    // 11. PASO 9: PIPELINE INTEGRAL INTERACTIVO (FASES 0 -> 1 -> P3 -> 2 -> XAI)
+    // -----------------------------------------------------------------------
+    let currentPipeStage = 0;
+    let pipeAutoTimer = null;
+
+    function selectPipelineStage(stageIdx, fromAuto = false) {
+      if (!fromAuto && pipeAutoTimer) {
+        clearInterval(pipeAutoTimer);
+        pipeAutoTimer = null;
+        document.getElementById('pipeAutoIcon').textContent = '▶';
+        document.getElementById('pipeAutoText').textContent = 'Simular Flujo Completo';
+      }
+      currentPipeStage = stageIdx;
+      const activeStyles = [
+        'bg-uaemex-green text-white border-uaemex-gold shadow-md ring-2 ring-uaemex-gold/60',
+        'bg-emerald-700 text-white border-uaemex-gold shadow-md ring-2 ring-uaemex-gold/60',
+        'bg-sky-700 text-white border-uaemex-gold shadow-md ring-2 ring-uaemex-gold/60',
+        'bg-amber-600 text-white border-uaemex-dark shadow-md ring-2 ring-amber-300',
+        'bg-indigo-700 text-white border-uaemex-gold shadow-md ring-2 ring-indigo-300',
+        'bg-slate-800 text-white border-uaemex-gold shadow-md ring-2 ring-slate-400'
+      ];
+      for (let i = 0; i <= 5; i++) {
+        const node = document.getElementById('pipeNode' + i);
+        const panel = document.getElementById('pipePanel' + i);
+        if (panel) {
+          if (i === stageIdx) panel.classList.remove('hidden');
+          else panel.classList.add('hidden');
+        }
+        if (node) {
+          node.className = 'text-left p-3.5 rounded-xl border-2 transition flex flex-col justify-between gap-2 ' +
+            (i === stageIdx ? activeStyles[i] : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200');
+        }
+      }
+    }
+
+    function togglePipelineAutoPlay() {
+      const icon = document.getElementById('pipeAutoIcon');
+      const txt = document.getElementById('pipeAutoText');
+      if (pipeAutoTimer) {
+        clearInterval(pipeAutoTimer);
+        pipeAutoTimer = null;
+        icon.textContent = '▶';
+        txt.textContent = 'Simular Flujo Completo';
+      } else {
+        icon.textContent = '⏸';
+        txt.textContent = 'Pausar Flujo';
+        pipeAutoTimer = setInterval(() => {
+          const next = (currentPipeStage + 1) % 6;
+          selectPipelineStage(next, true);
+        }, 3500);
+      }
+    }
+
+    // --- Panel 0: Simulador del Parser Fase 0 ---
+    const PARSER_SAMPLES = [
+      {
+        label: 'Media hora ("7-8:30") • Plan LNIB-F26',
+        raw: 'L="7-8:30" | Mi="7-8:30" | SEM=4 | LIC=LNIB-F26 | MOD=Presencial | DOC_RFC="GOME800412..."',
+        block: '[07:00, 08:30] (1.5h)',
+        mod: 'Presencial • Teórica',
+        h4: 'No aplica (Aᵢ libre)',
+        sha: 'sha256:4f8a9c12e7b0...'
+      },
+      {
+        label: 'Separador decimal ("11.13") • Cómputo',
+        raw: 'Ma="11.13" | J="11.13" | SEM=6 | LIC=ECO | TIPO_ESP=Sala_Computo | DOC_RFC="SALA750901..."',
+        block: '[11:00, 13:00] (2.0h)',
+        mod: 'Presencial • Cómputo',
+        h4: 'No aplica (Aᵢ Cómputo)',
+        sha: 'sha256:9b31d04a1c55...'
+      },
+      {
+        label: 'Corrección tipográfica ("l" → 15-17)',
+        raw: 'V="l" (error de captura manual) | SEM=8 | LIC=ACT | CUPO=34 | DOC_RFC="RUIZ910218..."',
+        block: '[15:00, 17:00] (2.0h)',
+        mod: 'Presencial • Teórica',
+        h4: 'Reparado en Parser v2',
+        sha: 'sha256:7c02ef88b4a1...'
+      },
+      {
+        label: 'Aula Fija H₄ (RFC "BERO721215")',
+        raw: 'L="9-11" | Mi="9-11" | SEM=2 | LIC=REI | DOC_RFC="BERO721215..." | AULA_FIJA="16"',
+        block: '[09:00, 11:00] (2.0h)',
+        mod: 'Presencial • Teórica',
+        h4: 'H₄ FIJA → A16 (Edif C)',
+        sha: 'sha256:a1d95e77f204...'
+      },
+      {
+        label: 'Modalidad Sincrónica MT / SEDUCA',
+        raw: 'Ma="13-15" | MOD=MT (Virtual Sincrónica) | SEM=10 | LIC=REID (SEDUCA)',
+        block: '[13:00, 15:00] (Virtual)',
+        mod: 'MT / SEDUCA (0 aulas)',
+        h4: 'Valida brecha MT ≥ 2h',
+        sha: 'sha256:6e40c811d39a...'
+      }
+    ];
+    let selectedParserIdx = 0;
+
+    function selectParserSample(idx) {
+      selectedParserIdx = idx;
+      const container = document.getElementById('parserRawSamples');
+      if (container) {
+        container.innerHTML = '';
+        PARSER_SAMPLES.forEach((s, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.onclick = () => selectParserSample(i);
+          b.className = 'p-2.5 rounded-xl border text-left text-xs transition ' +
+            (i === idx
+              ? 'bg-uaemex-green text-white border-uaemex-dark font-bold shadow-sm'
+              : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border-slate-200');
+          b.textContent = s.label;
+          container.appendChild(b);
+        });
+      }
+      const cur = PARSER_SAMPLES[idx];
+      document.getElementById('parserRawText').textContent = cur.raw;
+      document.getElementById('parserParsedBlock').textContent = cur.block;
+      document.getElementById('parserModalidad').textContent = cur.mod;
+      document.getElementById('parserH4Tag').textContent = cur.h4;
+      document.getElementById('parserShaTag').textContent = cur.sha;
+    }
+
+    // --- Panel 1: Simulador Teorema de Hall ---
+    const HALL_PERIODS = {
+      '2023A': {
+        cursos: 361, sesiones: 724, rawDeficits: 2, hManual: 33, preserved: '99.86%',
+        peakTeoRaw: 26, peakTeoFix: 26, peakCompRaw: 7, peakCompFix: 7,
+        extraDetail: 'Franjas críticas en raw: Jueves 15-16h y 16-17h (Sala_Computo: déficit local de capacidad/equipos).',
+        moveLog: 'Reparación quirúrgica (1 sesión movida): [2023A_0762] ADMINISTRACION DE RIESGO (cupo 35) Jueves 15-17 → Jueves 11-13.'
+      },
+      '2025B': {
+        cursos: 450, sesiones: 776, rawDeficits: 17, hManual: 100, preserved: '97.55%',
+        peakTeoRaw: 30, peakTeoFix: 26, peakCompRaw: 9, peakCompFix: 8,
+        extraDetail: 'Saturación severa en horario crudo: hasta 30 demandas teóricas simultáneas para 26 aulas (115.4%) y 9 de cómputo para 8 salas (112.5%).',
+        moveLog: 'Reparación quirúrgica (19 sesiones movidas de 776): reubicación mínima a franjas adyacentes sin choques → 0 déficits Hall, H_AG = 0.'
+      },
+      '2026A': {
+        cursos: 372, sesiones: 681, rawDeficits: 0, hManual: 43, preserved: '100.0%',
+        peakTeoRaw: 26, peakTeoFix: 26, peakCompRaw: 8, peakCompFix: 8,
+        extraDetail: 'Ciclo de entrenamiento limpio para Módulo P3 y Optuna TPE: 0 déficits de Hall (100% ocupación pico en 26/26 aulas).',
+        moveLog: 'Sin movimientos necesarios (0 déficits). En manual había 41 sobrecupos (H₂) y 2 errores tipológicos (H₃) → AG logra H=0.'
+      },
+      '2026B': {
+        cursos: 440, sesiones: 754, rawDeficits: 16, hManual: 79, preserved: '97.88%',
+        peakTeoRaw: 29, peakTeoFix: 26, peakCompRaw: 9, peakCompFix: 8,
+        extraDetail: '16 franjas horarias infringían Hall en la hoja manual Completa (demanda superior a la capacidad física instalada).',
+        moveLog: 'Reparación quirúrgica de Hall: 16 sesiones ajustadas preservando 97.88% del horario → 5/5 semillas del AG alcanzan H=0.'
+      },
+      '2027A_Raw': {
+        cursos: 379, sesiones: 657, rawDeficits: 1, hManual: 185, preserved: '99.85%',
+        peakTeoRaw: 27, peakTeoFix: 26, peakCompRaw: 8, peakCompFix: 8,
+        extraDetail: 'Corte 16/10/2026 sin optimizar horarios: 185 infracciones manuales totales y 1 franja con exceso sobre las 26 aulas teóricas.',
+        moveLog: 'Tras reparación Hall (1 sesión movida), el AG alcanza H=0 y P_blanda = 74,948.6 (-46.7% vs Greedy).'
+      },
+      '2027A_Opt': {
+        cursos: 379, sesiones: 625, rawDeficits: 0, hManual: 0, preserved: '100.0% (Fase 1)',
+        peakTeoRaw: 24, peakTeoFix: 24, peakCompRaw: 7, peakCompFix: 7,
+        extraDetail: 'Horarios sintetizados/depurados por Fase 1 (semestres 2,4,6,8,9,10): 73 transiciones MT ≥ 2h y Sábado ≤ 14:00h garantizadas.',
+        moveLog: 'Estado óptimo B+M: 0 déficits Hall, H₁=H₂=H₃=H₄=0, P_blanda = 54,344.6 (-52.7% vs Greedy, 95.0% PTC en B/C).'
+      }
+    };
+    let currentHallPeriod = '2025B';
+    let isHallRepaired = false;
+
+    function setHallPeriod(per) {
+      currentHallPeriod = per;
+      const sel = document.getElementById('hallPeriodSelect');
+      if (sel) sel.value = per;
+      isHallRepaired = false;
+      renderHallSim();
+    }
+
+    function onHallPeriodChange() {
+      currentHallPeriod = document.getElementById('hallPeriodSelect').value;
+      isHallRepaired = false;
+      renderHallSim();
+    }
+
+    function toggleHallRepair() {
+      isHallRepaired = !isHallRepaired;
+      renderHallSim();
+    }
+
+    function renderHallSim() {
+      const d = HALL_PERIODS[currentHallPeriod] || HALL_PERIODS['2025B'];
+      const deficits = isHallRepaired ? 0 : d.rawDeficits;
+      const peakTeo = isHallRepaired ? d.peakTeoFix : d.peakTeoRaw;
+      const peakComp = isHallRepaired ? d.peakCompFix : d.peakCompRaw;
+
+      const btn = document.getElementById('btnHallRepair');
+      btn.textContent = isHallRepaired ? 'Ver Estado Crudo (Raw)' : 'Ejecutar Reparación Quirúrgica';
+      btn.className = isHallRepaired
+        ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-700 text-white hover:bg-slate-800 transition shadow-sm'
+        : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-uaemex-green text-white hover:bg-uaemex-dark transition shadow-sm';
+
+      const badge = document.getElementById('hallStatusBadge');
+      if (deficits === 0) {
+        badge.className = 'p-3 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border-emerald-200 text-emerald-900';
+        badge.innerHTML = `<span>✓ <strong>Teorema de Hall Satisfecho (0 déficits):</strong> Todas las franjas admiten emparejamiento bipartito completo.</span><span class="font-mono font-bold">Horario preservado: ${d.preserved}</span>`;
+      } else {
+        badge.className = 'p-3 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 bg-rose-50 border-rose-200 text-rose-900';
+        badge.innerHTML = `<span>⚠️ <strong>Violación de Hall detectada (${deficits} franja(s)):</strong> ${d.extraDetail}</span><span class="font-mono font-bold">Requiere Fase 1</span>`;
+      }
+
+      document.getElementById('hallSummaryCards').innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[10px] text-slate-500 font-bold">Cursos / Sesiones</div>
+          <div class="font-mono font-extrabold text-slate-900 text-sm">${d.cursos} / ${d.sesiones}</div>
+        </div>
+        <div class="p-2.5 rounded-xl ${deficits > 0 ? 'bg-rose-50 border-rose-200' : 'bg-emerald-50 border-emerald-200'} border text-center">
+          <div class="text-[10px] text-slate-600 font-bold">Déficits Hall</div>
+          <div class="font-mono font-extrabold ${deficits > 0 ? 'text-rose-700' : 'text-emerald-700'} text-sm">${deficits}</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center">
+          <div class="text-[10px] text-slate-500 font-bold">Infracciones Manual</div>
+          <div class="font-mono font-extrabold text-rose-700 text-sm">${d.hManual}</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+          <div class="text-[10px] text-emerald-800 font-bold">H_AG Post-Fase 1</div>
+          <div class="font-mono font-extrabold text-emerald-700 text-sm">0 (100% Fact.)</div>
+        </div>
+      `;
+
+      const teoPct = Math.min(115, Math.round((peakTeo / 26) * 100));
+      const compPct = Math.min(115, Math.round((peakComp / 8) * 100));
+      document.getElementById('hallBarsContainer').innerHTML = `
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span>Pico Simultáneo Aulas Teóricas (Oferta = 26)</span>
+            <span class="font-mono ${peakTeo > 26 ? 'text-rose-700' : 'text-emerald-700'}">${peakTeo} / 26 (${((peakTeo/26)*100).toFixed(1)}%)</span>
+          </div>
+          <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden">
+            <div class="h-3.5 rounded-full transition-all duration-300 ${peakTeo > 26 ? 'bg-rose-600' : 'bg-uaemex-green'}" style="width: ${Math.min(100, teoPct)}%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span>Pico Simultáneo Salas de Cómputo (Oferta = 8)</span>
+            <span class="font-mono ${peakComp > 8 ? 'text-rose-700' : 'text-sky-700'}">${peakComp} / 8 (${((peakComp/8)*100).toFixed(1)}%)</span>
+          </div>
+          <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden">
+            <div class="h-3.5 rounded-full transition-all duration-300 ${peakComp > 8 ? 'bg-rose-600' : 'bg-sky-600'}" style="width: ${Math.min(100, compPct)}%"></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('hallMovementsBox').textContent = isHallRepaired
+        ? '✓ ' + d.moveLog
+        : 'ℹ Estado crudo antes de reparación: ' + d.extraDetail + ' Presiona "Ejecutar Reparación Quirúrgica" para aplicar Fase 1.';
+    }
+
+    // --- Panel 2: Simulador Módulo P3 (ClusterSpatialPrior) ---
+    const P3_CLUSTERS = {
+      3: {
+        id: 3, name: 'C₃: Núcleo PTC / Decano', n: 158, edad: 59.9, ptc: 92.4, comp: 3.8, sat: 89.9, rho: +4.031,
+        probs: { B: 0.7395, C: 0.2604, D: 0.0001, E: 0.0000 },
+        admissible: { B: true, C: true, D: true, E: false },
+        desc: 'Máxima prioridad (ρ_z = +4.03): docentes PTC de mayor edad en franjas de alta saturación; P3 concentra 99.99% en Edificios B y C.'
+      },
+      4: {
+        id: 4, name: 'C₄: Cómputo Especializado', n: 105, edad: 46.7, ptc: 31.4, comp: 100.0, sat: 75.4, rho: +0.305,
+        probs: { B: 0.0008, C: 0.9381, D: 0.0300, E: 0.0310 },
+        admissible: { B: false, C: true, D: true, E: true },
+        desc: '100% salas de cómputo (Edif B tiene 0 salas de cómputo, por lo que Aᵢ bloquea B). P3 prioriza las salas centrales SC_C/SC_D del Edificio C (93.8%).'
+      },
+      1: {
+        id: 1, name: 'C₁: Teórico Intensivo (3×/sem)', n: 171, edad: 45.8, ptc: 1.8, comp: 0.0, sat: 76.3, rho: -0.396,
+        probs: { B: 0.3612, C: 0.5305, D: 0.1077, E: 0.0007 },
+        admissible: { B: true, C: true, D: true, E: false },
+        desc: 'Cursos teóricos frecuentes de profesores de asignatura jóvenes; P3 balancea Edif C (53.1%) y Edif B (36.1%), dejando margen en D (10.8%).'
+      },
+      2: {
+        id: 2, name: 'C₂: Teórico Compacto Transición', n: 112, edad: 46.6, ptc: 0.0, comp: 6.3, sat: 75.6, rho: -2.262,
+        probs: { B: 0.2718, C: 0.6250, D: 0.1023, E: 0.0008 },
+        admissible: { B: true, C: true, D: true, E: false },
+        desc: 'Alta tasa de transiciones por día (1.98); P3 favorece el Edificio C central (62.5%) para minimizar cambios de edificio S₄.'
+      },
+      0: {
+        id: 0, name: 'C₀: Vespertino Baja Saturación', n: 135, edad: 51.8, ptc: 0.7, comp: 20.7, sat: 54.4, rho: -2.576,
+        probs: { B: 0.1825, C: 0.7617, D: 0.0548, E: 0.0010 },
+        admissible: { B: true, C: true, D: true, E: true },
+        desc: 'Horario vespertino medio (16:32h) con holgura espacial; baja prioridad de sembrado (ρ_z = -2.58).'
+      }
+    };
+    let selectedClusterIdP3 = 3;
+
+    function selectClusterP3(cid) {
+      selectedClusterIdP3 = cid;
+      [3, 4, 1, 2, 0].forEach(id => {
+        const btn = document.getElementById('p3ClusterBtn' + id);
+        if (!btn) return;
+        const c = P3_CLUSTERS[id];
+        const isSel = (id === cid);
+        btn.className = 'p-2.5 rounded-xl border text-left text-xs transition flex items-center justify-between gap-2 ' +
+          (isSel ? 'bg-sky-700 text-white border-sky-800 shadow-sm font-bold' : 'bg-slate-50 hover:bg-sky-50 text-slate-800 border-slate-200');
+        btn.innerHTML = `
+          <span>${c.name} <span class="text-[10px] opacity-80">(n=${c.n})</span></span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded ${isSel ? 'bg-black/25 text-amber-300' : 'bg-white border border-slate-200 text-slate-700'}">ρ=${c.rho >= 0 ? '+' : ''}${c.rho.toFixed(2)}</span>
+        `;
+      });
+      updatePriorBetaSim();
+    }
+
+    function setBetaP3Preset(val) {
+      document.getElementById('sliderBetaP3').value = val;
+      updatePriorBetaSim();
+    }
+
+    function updatePriorBetaSim() {
+      const c = P3_CLUSTERS[selectedClusterIdP3] || P3_CLUSTERS[3];
+      const beta = parseFloat(document.getElementById('sliderBetaP3').value);
+      document.getElementById('valBetaP3').textContent = beta.toFixed(4).replace(/00$/, '');
+
+      document.getElementById('p3ClusterProfileBox').innerHTML = `
+        <div><div class="text-[10px] text-slate-500">Sesiones (2026A)</div><div class="font-mono font-bold text-slate-900">${c.n}</div></div>
+        <div><div class="text-[10px] text-slate-500">Edad Media</div><div class="font-mono font-bold text-slate-900">${c.edad.toFixed(1)} a</div></div>
+        <div><div class="text-[10px] text-slate-500">% PTC</div><div class="font-mono font-bold text-uaemex-green">${c.ptc.toFixed(1)}%</div></div>
+        <div><div class="text-[10px] text-slate-500">% Cómputo</div><div class="font-mono font-bold text-sky-700">${c.comp.toFixed(1)}%</div></div>
+        <div><div class="text-[10px] text-slate-500">Prioridad ρ_z</div><div class="font-mono font-bold text-amber-700">${c.rho >= 0 ? '+' : ''}${c.rho.toFixed(2)}</div></div>
+      `;
+
+      const edifs = ['B', 'C', 'D', 'E'];
+      const admCount = edifs.filter(e => c.admissible[e]).length || 1;
+      const rawBlend = {};
+      let sumBlend = 0;
+      edifs.forEach(e => {
+        if (!c.admissible[e]) {
+          rawBlend[e] = 0;
+        } else {
+          const u = 1.0 / admCount;
+          const p = c.probs[e];
+          rawBlend[e] = (1.0 - beta) * u + beta * p;
+        }
+        sumBlend += rawBlend[e];
+      });
+
+      const colors = { B: 'bg-uaemex-green', C: 'bg-sky-600', D: 'bg-amber-500', E: 'bg-purple-600' };
+      const labels = {
+        B: 'Edificio B (A1–A11, Preferente PTC/Decanos)',
+        C: 'Edificio C (A12–A16, LK, LC, SC_C/D Central)',
+        D: 'Edificio D (Torre 5 Niv: A17–A24, SC_E–G)',
+        E: 'Edificio E (Salas de Cómputo SC_H–J)'
+      };
+
+      let barsHtml = '';
+      edifs.forEach(e => {
+        const pct = sumBlend > 0 ? (rawBlend[e] / sumBlend) * 100 : 0;
+        barsHtml += `
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="${c.admissible[e] ? 'text-slate-800' : 'text-slate-400'}">${labels[e]} ${!c.admissible[e] ? ' [No admisible en Aᵢ]' : ''}</span>
+              <span class="font-mono font-bold ${pct >= 50 ? 'text-uaemex-green' : 'text-slate-700'}">${pct.toFixed(1)}%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden">
+              <div class="${colors[e]} h-3 rounded-full transition-all duration-300" style="width: ${pct.toFixed(1)}%"></div>
+            </div>
+          </div>
+        `;
+      });
+      barsHtml += `<p class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200 mt-2">${c.desc}</p>`;
+      document.getElementById('p3PriorBars').innerHTML = barsHtml;
+      document.getElementById('p3PriorFormulaLive').textContent =
+        `Peso uniforme (1-β) = ${((1 - beta) * 100).toFixed(0)}%  +  Peso P3 (β) = ${(beta * 100).toFixed(0)}%`;
+    }
+
+    // --- Panel 3: Escalera de Mejora Algorítmica ---
+    const ESCALERA_DATA = [
+      {
+        title: '1. Greedy Sin ML',
+        tag: 'Línea Base',
+        fit: '0.00863', pBlanda: '114,880.5', ptc: '75.0%', estab: '73.60%', time: '0.01 s',
+        desc: 'Heurística constructiva First-Fit Decreasing dentro de Aᵢ. Logra H=0 al instante, pero ignora caminata, prioridad PTC y estabilidad semanal.'
+      },
+      {
+        title: '2. AG Estándar',
+        tag: 'Sin Memético ni P3',
+        fit: '0.00900', pBlanda: '110,090.9', ptc: '83.5%', estab: '53.52%', time: '5.06 s',
+        desc: 'Evolución canónica sin búsqueda local ni priores P3. Destruye la estabilidad semanal de salón (S₇ cae a 53.5%) al recomponer cromosomas a ciegas.'
+      },
+      {
+        title: '3. AG Memético (Sin P3)',
+        tag: 'Cruza Híbrida + Swaps',
+        fit: '0.01618', pBlanda: '60,899.7', ptc: '79.0%', estab: '99.10%', time: '8.63 s',
+        desc: 'Incorpora Course-Uniform/Day-Block Crossover y Augmenting Swaps en 3 fases. Salta +79.8% en Fitness y eleva estabilidad semanal al 99.1%.'
+      },
+      {
+        title: '4. AG Memético + P3',
+        tag: 'Modelo Completo Nuevo',
+        fit: '0.01781', pBlanda: '55,145.3', ptc: '90.1% (95.7% prod)', estab: '99.22%', time: '9.90 s',
+        desc: 'Inyecta ClusterSpatialPrior (PCA+K-Means++) desde Gen 0 y en mutación (β_P3=0.7939). Reduce P_blanda -52.0% vs Greedy con significancia Wilcoxon p=0.00098.'
+      }
+    ];
+
+    function selectEscaleraStep(idx) {
+      ESCALERA_DATA.forEach((st, i) => {
+        const b = document.getElementById('escaleraBtn' + i);
+        if (!b) return;
+        const isSel = (i === idx);
+        b.className = 'p-2.5 rounded-xl border text-left text-xs transition ' +
+          (isSel ? 'bg-uaemex-green text-white border-uaemex-gold shadow font-bold' : 'bg-slate-50 hover:bg-emerald-50 text-slate-800 border-slate-200');
+        b.innerHTML = `<div class="font-bold">${st.title}</div><div class="text-[10px] opacity-80 font-mono">Fit: ${st.fit}</div>`;
+      });
+      const d = ESCALERA_DATA[idx];
+      document.getElementById('escaleraDetailBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+          <div>
+            <span class="text-[10px] font-mono uppercase text-uaemex-gold">${d.tag} • Prueba Ciega 2027A (10 semillas)</span>
+            <h5 class="text-sm font-extrabold text-white">${d.title}</h5>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-900 text-emerald-200 font-mono text-xs font-bold">H_total = 0</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-mono">
+          <div class="p-2 rounded-lg bg-slate-800"><div class="text-[10px] text-slate-400">Fitness</div><div class="font-bold text-uaemex-gold">${d.fit}</div></div>
+          <div class="p-2 rounded-lg bg-slate-800"><div class="text-[10px] text-slate-400">P_blanda</div><div class="font-bold text-white">${d.pBlanda}</div></div>
+          <div class="p-2 rounded-lg bg-slate-800"><div class="text-[10px] text-slate-400">PTC B/C</div><div class="font-bold text-emerald-300">${d.ptc}</div></div>
+          <div class="p-2 rounded-lg bg-slate-800"><div class="text-[10px] text-slate-400">Estab. S₇</div><div class="font-bold text-sky-300">${d.estab}</div></div>
+          <div class="p-2 rounded-lg bg-slate-800"><div class="text-[10px] text-slate-400">Tiempo</div><div class="font-bold text-slate-200">${d.time}</div></div>
+        </div>
+        <p class="text-xs text-slate-200 leading-relaxed">${d.desc}</p>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 12. PASO 10: DASHBOARD ML (P3), ABLACIÓN, SHAP Y DERIVA PSI
+    // -----------------------------------------------------------------------
+    let chartPcaVarInst = null;
+    let chartKSelectionInst = null;
+    let chartAblationInst = null;
+    let chartShapInst = null;
+    let chartDriftPsiInst = null;
+    let currentAblPeriod = '2027a';
+    let currentShapMetric = 'shap';
+
+    const ABLATION_DATA = {
+      '2026a': {
+        wilcoxon: 'W = 55.0 • p = 0.000977',
+        redGreedy: '-47.7%',
+        ptcGain: '+13.3 pts vs Sin P3 (84.0% vs 70.7%)',
+        bestRun: 'F = 0.01291 (99.12% estab.)',
+        rows: [
+          { name: 'Greedy_Sin_ML', fit: '0.00659 ± 0.00000', pb: 150819.3, ptc: '65.6%', est: '71.37%', hi: false },
+          { name: 'AG_Estandar_Sin_P3', fit: '0.00682 ± 0.00009', pb: 145618.0, ptc: '74.4%', est: '49.62%', hi: false },
+          { name: 'AG_Memetico_Sin_P3', fit: '0.01182 ± 0.00040', pb: 83724.2, ptc: '70.7%', est: '99.13%', hi: false },
+          { name: 'AG_Memetico_Con_P3', fit: '0.01252 ± 0.00028*', pb: 78925.8, ptc: '84.0%', est: '99.10%', hi: true }
+        ]
+      },
+      '2027a': {
+        wilcoxon: 'W = 55.0 • p = 0.000977',
+        redGreedy: '-52.0%',
+        ptcGain: '+11.1 pts vs Sin P3 (90.1% vs 79.0%)',
+        bestRun: 'F = 0.01821 (99.36% estab.)',
+        rows: [
+          { name: 'Greedy_Sin_ML', fit: '0.00863 ± 0.00000', pb: 114880.5, ptc: '75.0%', est: '73.60%', hi: false },
+          { name: 'AG_Estandar_Sin_P3', fit: '0.00900 ± 0.00016', pb: 110090.9, ptc: '83.5%', est: '53.52%', hi: false },
+          { name: 'AG_Memetico_Sin_P3', fit: '0.01618 ± 0.00069', pb: 60899.7, ptc: '79.0%', est: '99.10%', hi: false },
+          { name: 'AG_Memetico_Con_P3', fit: '0.01781 ± 0.00028*', pb: 55145.3, ptc: '90.1%', est: '99.22%', hi: true }
+        ]
+      }
+    };
+
+    const SHAP_TOP10_DATA = [
+      { feat: 'es_computo', shap: 0.0581, drop: 0.0362, note: 'Define si la sesión exige salas SC_C/D en C o SC_E-J en D/E.' },
+      { feat: 'PC4 (PCA)', shap: 0.0369, drop: 0.0091, note: 'Componente latente asociado al turno y densidad horaria.' },
+      { feat: 'concurrencia_slot', shap: 0.0285, drop: 0.0041, note: 'En horas pico (100% ocupación), empuja sesiones no-PTC hacia Edif D.' },
+      { feat: 'cluster_id_3 (PTC Decano)', shap: 0.0237, drop: 0.0080, note: 'Identifica al núcleo PTC/senior y lo ancla directamente en Edif B/C.' },
+      { feat: 'cluster_id_4 (Cómputo)', shap: 0.0232, drop: 0.0058, note: 'Redirige asignaturas prácticas al hub de cómputo en C/D/E.' },
+      { feat: 'saturacion_relativa', shap: 0.0201, drop: 0.0017, note: 'Mide cercanía del grupo al límite de butacas de cada edificio.' },
+      { feat: 'es_ptc', shap: 0.0190, drop: 0.0048, note: 'Captura la prioridad institucional S₅ (peso AHP 220.0).' },
+      { feat: 'docente_tipo_PTC', shap: 0.0152, drop: 0.0025, note: 'Refuerza la separación contractual PTC vs PA/TATC.' },
+      { feat: 'PC6 (PCA)', shap: 0.0143, drop: 0.0045, note: 'Captura variación residual de edad y transiciones diarias.' },
+      { feat: 'PC1 (PCA)', shap: 0.0139, drop: 0.0001, note: 'Eje principal combinado de jerarquía PTC + edad + carga.' }
+    ];
+
+    const AUDIT_FAIRNESS_DOC = [
+      { tipo: 'TATC', ses: 10, bc: 100.0, edad: 55.4, piso: 2.00, err: 0.0 },
+      { tipo: 'PTC', ses: 164, bc: 88.4, edad: 58.9, piso: 1.82, err: 9.1 },
+      { tipo: 'PA', ses: 451, bc: 70.1, edad: 48.9, piso: 2.09, err: 19.1 }
+    ];
+
+    const AUDIT_FAIRNESS_LIC = [
+      { lic: 'REI', ses: 142, bc: 84.5, mat: 25.7, err: 5.6 },
+      { lic: 'NIB', ses: 146, bc: 83.6, mat: 24.0, err: 15.1 },
+      { lic: 'ECO', ses: 166, bc: 74.7, mat: 25.4, err: 21.1 },
+      { lic: 'ACT', ses: 171, bc: 61.4, mat: 25.7, err: 21.1 }
+    ];
+
+    const AUDIT_DRIFT_PSI = [
+      { varName: 'estudiantes_inscritos', m26: '25.14', m27: '25.25', psi: 0.5801, ks: '0.185 (p<1e-9)', status: 'Deriva Alta (≥0.25)' },
+      { varName: 'frecuencia_semanal', m26: '2.56', m27: '2.39', psi: 0.1251, ks: '0.175 (p<1e-8)', status: 'Deriva Moderada' },
+      { varName: 'transiciones_grupo_dia', m26: '1.70', m27: '1.72', psi: 0.1037, ks: '0.090 (p=0.009)', status: 'Deriva Moderada' },
+      { varName: 'saturacion_relativa', m26: '0.749', m27: '0.763', psi: 0.0973, ks: '0.095 (p=0.005)', status: 'Estable (<0.10)' },
+      { varName: 'docente_edad', m26: '50.53', m27: '51.60', psi: 0.0607, ks: '0.069 (p=0.085)', status: 'Estable (<0.10)' },
+      { varName: 'hora_media', m26: '12.47', m27: '13.20', psi: 0.0549, ks: '0.132 (p<2e-5)', status: 'Estable (<0.10)' },
+      { varName: 'es_computo', m26: '0.214', m27: '0.205', psi: 0.0006, ks: '0.010 (p=1.00)', status: 'Estable (<0.10)' },
+      { varName: 'es_ptc', m26: '0.269', m27: '0.262', psi: 0.0002, ks: '0.006 (p=1.00)', status: 'Estable (<0.10)' }
+    ];
+
+    function initStep10Charts() {
+      if (!chartPcaVarInst) {
+        const ctxPca = document.getElementById('chartPcaVar').getContext('2d');
+        const pcaInd = [21.17, 16.78, 12.87, 12.46, 11.80, 10.17, 8.94, 5.81];
+        const pcaCum = [21.17, 37.95, 50.82, 63.28, 75.08, 85.25, 94.19, 100.0];
+        chartPcaVarInst = new Chart(ctxPca, {
+          data: {
+            labels: ['PC1', 'PC2', 'PC3', 'PC4', 'PC5', 'PC6 (85.25%)', 'PC7', 'PC8'],
+            datasets: [
+              {
+                type: 'line',
+                label: 'Varianza Acumulada (%)',
+                data: pcaCum,
+                borderColor: '#c59b27',
+                backgroundColor: '#c59b27',
+                borderWidth: 2.5,
+                tension: 0.2
+              },
+              {
+                type: 'bar',
+                label: 'Varianza Individual (%)',
+                data: pcaInd,
+                backgroundColor: pcaInd.map((_, i) => i < 6 ? '#1b4d3e' : '#94a3b8'),
+                borderRadius: 5
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } },
+            scales: { y: { min: 0, max: 105 } }
+          }
+        });
+      }
+
+      if (!chartKSelectionInst) {
+        const ctxK = document.getElementById('chartKSelection').getContext('2d');
+        chartKSelectionInst = new Chart(ctxK, {
+          type: 'line',
+          data: {
+            labels: ['k=2', 'k=3', 'k=4', 'k=5 ★', 'k=6', 'k=7', 'k=8'],
+            datasets: [
+              {
+                label: 'Silueta K-Means',
+                data: [0.2016, 0.1995, 0.2128, 0.2178, 0.2189, 0.2307, 0.2255],
+                borderColor: '#1b4d3e',
+                borderWidth: 2.5,
+                yAxisID: 'y'
+              },
+              {
+                label: 'Silueta Ward (Máx en k=5)',
+                data: [0.1668, 0.1660, 0.1920, 0.2081, 0.1772, 0.1913, 0.2018],
+                borderColor: '#0284c7',
+                borderDash: [4, 4],
+                borderWidth: 2,
+                yAxisID: 'y'
+              },
+              {
+                label: 'Estabilidad ARI (20 sem.)',
+                data: [0.9976, 0.9447, 0.9853, 0.9914, 0.9578, 0.8732, 0.7195],
+                borderColor: '#c59b27',
+                borderWidth: 2.5,
+                yAxisID: 'y1'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } },
+            scales: {
+              y: { type: 'linear', position: 'left', min: 0.14, max: 0.25, title: { display: true, text: 'Silueta', font: { size: 10 } } },
+              y1: { type: 'linear', position: 'right', min: 0.65, max: 1.02, grid: { drawOnChartArea: false }, title: { display: true, text: 'ARI', font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      renderAblationView();
+      renderShapChart();
+      renderAuditView();
+    }
+
+    function setAblationPeriod(per) {
+      currentAblPeriod = per;
+      const b26 = document.getElementById('btnAbl2026');
+      const b27 = document.getElementById('btnAbl2027');
+      b26.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition ' + (per === '2026a' ? 'bg-uaemex-green text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      b27.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition ' + (per === '2027a' ? 'bg-uaemex-green text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      renderAblationView();
+    }
+
+    function renderAblationView() {
+      const d = ABLATION_DATA[currentAblPeriod];
+      document.getElementById('ablKpiStrip').innerHTML = `
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="text-[10px] font-bold text-emerald-800 uppercase">Wilcoxon Pareado (n=10)</div>
+          <div class="font-mono font-extrabold text-emerald-900 text-sm">${d.wilcoxon}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="text-[10px] font-bold text-amber-800 uppercase">Ahorro P_blanda vs Greedy</div>
+          <div class="font-mono font-extrabold text-amber-900 text-sm">${d.redGreedy}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
+          <div class="text-[10px] font-bold text-sky-800 uppercase">Ganancia PTC en B/C</div>
+          <div class="font-mono font-extrabold text-sky-900 text-xs mt-0.5">${d.ptcGain}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 text-white">
+          <div class="text-[10px] font-bold text-slate-400 uppercase">Mejor Corrida (Con P3)</div>
+          <div class="font-mono font-extrabold text-uaemex-gold text-xs mt-0.5">${d.bestRun}</div>
+        </div>
+      `;
+
+      const tbody = document.getElementById('ablTableBody');
+      tbody.innerHTML = d.rows.map(r => `
+        <tr class="${r.hi ? 'bg-emerald-50 font-bold text-uaemex-green' : 'bg-white text-slate-700'}">
+          <td class="p-2.5">${r.name}</td>
+          <td class="p-2.5 text-right">${r.fit}</td>
+          <td class="p-2.5 text-right">${r.pb.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
+          <td class="p-2.5 text-right">${r.ptc}</td>
+          <td class="p-2.5 text-right">${r.est}</td>
+        </tr>
+      `).join('');
+
+      const canvas = document.getElementById('chartAblation');
+      if (!canvas) return;
+      const labels = d.rows.map(r => r.name);
+      const vals = d.rows.map(r => r.pb);
+      if (!chartAblationInst) {
+        chartAblationInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Penalización Blanda P_blanda (menor = mejor)',
+              data: vals,
+              backgroundColor: ['#94a3b8', '#f59e0b', '#0284c7', '#1b4d3e'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      } else {
+        chartAblationInst.data.labels = labels;
+        chartAblationInst.data.datasets[0].data = vals;
+        chartAblationInst.update();
+      }
+    }
+
+    function setShapMetric(metric) {
+      currentShapMetric = metric;
+      document.getElementById('btnShapVal').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition ' + (metric === 'shap' ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      document.getElementById('btnShapPerm').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition ' + (metric === 'perm' ? 'bg-indigo-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      renderShapChart();
+    }
+
+    function renderShapChart() {
+      const canvas = document.getElementById('chartShapTop10');
+      if (!canvas) return;
+      const isShap = (currentShapMetric === 'shap');
+      const labels = SHAP_TOP10_DATA.map(x => x.feat);
+      const vals = SHAP_TOP10_DATA.map(x => isShap ? x.shap : x.drop);
+
+      if (!chartShapInst) {
+        chartShapInst = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: isShap ? 'Importancia |SHAP| Medio' : 'Caída ROC-AUC por Permutación',
+              data: vals,
+              backgroundColor: '#4338ca',
+              borderRadius: 4
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { beginAtZero: true } }
+          }
+        });
+      } else {
+        chartShapInst.data.datasets[0].label = isShap ? 'Importancia |SHAP| Medio' : 'Caída ROC-AUC por Permutación';
+        chartShapInst.data.datasets[0].data = vals;
+        chartShapInst.data.datasets[0].backgroundColor = isShap ? '#4338ca' : '#0f766e';
+        chartShapInst.update();
+      }
+
+      document.getElementById('shapInsightBox').innerHTML = isShap
+        ? '<strong>Interpretación |SHAP|:</strong> La variable física <code class="font-mono">es_computo</code> (0.0581) y la estructura latente de P3 (<code class="font-mono">PC4</code>=0.0369, <code class="font-mono">cluster_id_3</code>=0.0237, <code class="font-mono">cluster_id_4</code>=0.0232) explican cómo el optimizador decide qué sesiones permanecen en Edificios B/C.'
+        : '<strong>Permutación ROC-AUC:</strong> Al permutar <code class="font-mono">es_computo</code> cae 0.0362 puntos el ROC-AUC del subrogado, y permutar <code class="font-mono">PC4</code> o <code class="font-mono">cluster_id_3</code> reduce 0.008–0.009 puntos, confirmando que P3 aporta señal no redundante.';
+    }
+
+    let currentAuditTab = 'drift';
+    function setAuditTab(tab) {
+      currentAuditTab = tab;
+      document.getElementById('btnAuditDrift').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition ' + (tab === 'drift' ? 'bg-uaemex-green text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      document.getElementById('btnAuditDoc').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition ' + (tab === 'fairness_doc' ? 'bg-uaemex-green text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      document.getElementById('btnAuditLic').className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold transition ' + (tab === 'fairness_lic' ? 'bg-uaemex-green text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+      renderAuditView();
+    }
+
+    function renderAuditView() {
+      const box = document.getElementById('auditContainer');
+      if (!box) return;
+
+      if (currentAuditTab === 'drift') {
+        const rowsHtml = AUDIT_DRIFT_PSI.map(d => {
+          const badge = d.psi >= 0.25
+            ? 'bg-rose-100 text-rose-800 border-rose-200'
+            : (d.psi >= 0.10 ? 'bg-amber-100 text-amber-900 border-amber-200' : 'bg-emerald-100 text-emerald-800 border-emerald-200');
+          return `
+            <tr class="bg-white">
+              <td class="p-2 font-mono font-bold text-slate-800">${d.varName}</td>
+              <td class="p-2 text-right font-mono">${d.m26} → ${d.m27}</td>
+              <td class="p-2 text-right font-mono font-bold">${d.psi.toFixed(4)}</td>
+              <td class="p-2 text-center"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge}">${d.status}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-[11px] text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-bold">
+                  <th class="p-2">Variable</th>
+                  <th class="p-2 text-right">Media 26A → 27A</th>
+                  <th class="p-2 text-right">PSI</th>
+                  <th class="p-2 text-center">Diagnóstico</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+            <strong>Monitoreo Operativo:</strong> 5 de 8 variables son estables (<code class="font-mono">PSI &lt; 0.10</code>, incl. <code class="font-mono">saturacion_relativa = 0.0973</code>). La alerta en <code class="font-mono">estudiantes_inscritos (PSI = 0.5801)</code> justifica recalibrar P3 si el desplazamiento de matrícula continúa.
+          </div>
+        `;
+      } else if (currentAuditTab === 'fairness_doc') {
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            ${AUDIT_FAIRNESS_DOC.map(r => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs font-bold">
+                  <span>${r.tipo} (${r.ses} sesiones • Edad media ${r.edad}a • Piso ${r.piso})</span>
+                  <span class="font-mono text-uaemex-green">${r.bc.toFixed(1)}% en Edif B/C</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-uaemex-green h-2.5 rounded-full" style="width: ${r.bc}%"></div>
+                </div>
+                <div class="text-[10px] text-slate-500 font-mono">Error del subrogado RandomForest en este estrato: ${r.err.toFixed(1)}%</div>
+              </div>
+            `).join('')}
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+              <strong>Equidad Ergonómica Verificada:</strong> <code class="font-mono">TATC (100%)</code> y <code class="font-mono">PTC (88.4%, piso medio 1.82)</code> acceden preferentemente a B/C sin sacrificar factibilidad; en franjas de saturación &gt;75% el error del subrogado sube de ~14% a ~20.5% por reubicaciones de desborde.
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            ${AUDIT_FAIRNESS_LIC.map(r => `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                <div class="flex justify-between text-xs font-bold">
+                  <span>Licenciatura ${r.lic} (${r.ses} sesiones • Matrícula media ${r.mat})</span>
+                  <span class="font-mono text-sky-800">${r.bc.toFixed(1)}% en Edif B/C</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-sky-600 h-2.5 rounded-full" style="width: ${r.bc}%"></div>
+                </div>
+                <div class="text-[10px] text-slate-500 font-mono">Error del subrogado: ${r.err.toFixed(1)}%</div>
+              </div>
+            `).join('')}
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-950">
+              <strong>Lectura por Programa:</strong> <code class="font-mono">ACT</code> presenta menor proporción en B/C (61.4%) porque concentra mayor demanda de aulas grandes (48 butacas) y salas de cómputo distribuidas entre C, D y E.
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
     // INICIALIZACIÓN GLOBAL AL CARGAR LA VENTANA
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
@@ -2661,6 +4064,13 @@
       updateFitnessCalc();
       onSliderEvoChange(10);
       reset2027Simulator();
+      selectPipelineStage(0);
+      selectParserSample(0);
+      setHallPeriod('2025B');
+      selectClusterP3(3);
+      selectEscaleraStep(3);
+      setAblationPeriod('2027a');
+      setAuditTab('drift');
     });
   </script>
 </body>
